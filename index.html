@@ -2,39 +2,67 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cosmos 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet"><script>try{document.documentElement.dataset.theme=localStorage.getItem("cosmos-theme")||"space"}catch(e){}</script>
 <style>
-:root{--ink:#e9edf7;--mut:#8d97b3;--sun:#ffcf8a;--glass:rgba(9,12,28,.78);--line:rgba(143,180,255,.22);color-scheme:dark}
-html,body{height:100%;margin:0;background:#02030a;color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+
+:root{--bg0:#02030a;--neb1:rgba(60,80,200,.17);--neb2:rgba(255,160,90,.07);--ink:#e9edf7;--ink2:#cfd6ea;--mut:#8d97b3;--sun:#ffcf8a;--acc:#8fb4ff;
+--glass:rgba(9,12,28,.78);--line:rgba(143,180,255,.22);--hov:rgba(143,180,255,.12);--field:#0b1022;--lbl:#dbe4ff;--hint:#8d97b3;--disc:rgba(3,4,11,.92);--shadow:rgba(0,0,0,.45);
+--fb:system-ui,-apple-system,"Segoe UI",sans-serif;--fd:"Space Grotesk",Georgia,serif;--fm:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color-scheme:dark}
+:root[data-theme="nebula"]{--bg0:#07020f;--neb1:rgba(170,70,220,.24);--neb2:rgba(255,80,160,.15);--ink:#f3e9fb;--ink2:#e0cfee;--mut:#a58fba;--sun:#ffb3e6;--acc:#d49bff;
+--glass:rgba(22,8,34,.78);--line:rgba(212,155,255,.27);--hov:rgba(212,155,255,.13);--field:#150a22;--lbl:#f0dcff;--hint:#a58fba;--disc:rgba(10,3,18,.93)}
+:root[data-theme="mission"]{--bg0:#010806;--neb1:rgba(0,200,140,.11);--neb2:rgba(0,160,255,.08);--ink:#dffcf0;--ink2:#bfeedd;--mut:#6fa393;--sun:#5dffb8;--acc:#3de8ff;
+--glass:rgba(2,16,13,.8);--line:rgba(61,232,200,.3);--hov:rgba(61,232,200,.12);--field:#04140f;--lbl:#c8fff0;--hint:#6fa393;--disc:rgba(1,8,6,.94);--fd:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme="day"]{--bg0:#02030a;--neb1:rgba(60,80,200,.17);--neb2:rgba(255,160,90,.07);--ink:#172036;--ink2:#2a3552;--mut:#5a6685;--sun:#b0520c;--acc:#2a5bd0;
+--glass:rgba(244,247,255,.88);--line:rgba(42,91,208,.3);--hov:rgba(42,91,208,.1);--field:#ffffff;--lbl:#dbe4ff;--hint:#98a4c6;--disc:rgba(242,245,255,.96);--shadow:rgba(0,0,0,.4);color-scheme:light}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+input[type=range],input[type=checkbox]{accent-color:var(--acc)}
+@keyframes fi{from{opacity:0}}
+.p:not([hidden]){animation:fi .28s ease}
+#bar button{display:inline-flex;align-items:center}
+#bar button::before{content:"";width:14px;height:14px;margin-right:6px;background:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-image:var(--ic);mask-image:var(--ic);opacity:.85}
+#bn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M10.6 5.4 9 9 5.4 10.6 7 7z'/%3E%3C/svg%3E")}#bd{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 1.5l1.6 4.4 4.4 1.6-4.4 1.6L8 13.5l-1.6-4.4L2 7.5l4.4-1.6z'/%3E%3C/svg%3E")}#be{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Cellipse cx='8' cy='8' rx='7' ry='2.4' transform='rotate(-20 8 8)'/%3E%3C/svg%3E")}#bt{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3l8 5-8 5z'/%3E%3C/svg%3E")}#bs{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v10M4 8.5 8 12.5l4-4'/%3E%3C/svg%3E")}
+#bar button.on{color:var(--acc);border-color:var(--acc);background:var(--hov)}
+#dock select{padding:2px 6px}
+#lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--mut);margin:2px 2px 8px}#lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+#el button{display:grid;grid-template-columns:auto 1fr auto;column-gap:8px;row-gap:3px;align-items:center;width:100%;text-align:left;border-radius:10px;font-size:13px;white-space:normal;padding:7px 10px}
+#el .dot{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.1)}
+#el .nm2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#el .bd{font:600 10px var(--fm);letter-spacing:.04em;padding:1px 6px;border:1px solid var(--line);border-radius:99px;color:var(--mut)}
+#el .sub{grid-column:2/4;color:var(--mut);font-size:11.5px}
+#el .dbar{grid-column:2/4;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+#el .dbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--sun))}
+
+html,body{height:100%;margin:0;color:var(--ink);font:14px/1.45 var(--fb);overflow:hidden}html{background:var(--bg0)}body{background:radial-gradient(ellipse 60% 50% at 18% 22%,var(--neb1),transparent 70%),radial-gradient(ellipse 55% 55% at 82% 78%,var(--neb2),transparent 70%),var(--bg0)}
 canvas{position:fixed;inset:0;display:block;touch-action:none}
-.p{position:fixed;background:var(--glass);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(12px)}
-button{font:inherit;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:99px;padding:7px 13px;cursor:pointer;white-space:nowrap}
-button:hover{border-color:var(--line);background:rgba(143,180,255,.1)}button:focus-visible{outline:2px solid #8fb4ff}
+.p{position:fixed;background:linear-gradient(155deg,rgba(255,255,255,.06),transparent 45%),var(--glass);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 10px 36px var(--shadow),inset 0 1px 0 rgba(255,255,255,.07)}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:99px;padding:7px 13px;cursor:pointer;white-space:nowrap;transition:background .18s,border-color .18s,color .18s,transform .18s}
+button:hover{border-color:var(--line);background:var(--hov);transform:translateY(-1px)}button:active{transform:scale(.97)}button:focus-visible{outline:2px solid var(--acc)}
 #hud{left:12px;top:calc(10px + env(safe-area-inset-top,0px));padding:8px 14px;pointer-events:none}
-#st{color:var(--sun)}#rd{color:var(--mut);font-size:12px}
+#st{color:var(--sun);font-family:var(--fd);font-weight:600}#rd{color:var(--mut);font-size:12px}#hud{max-width:calc(100vw - 690px)}
 #bar{right:12px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:4px;padding:5px}
 #dock{left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;padding:7px 14px;font-size:13px;color:var(--mut)}
 #dock label{display:flex;gap:5px;align-items:center;cursor:pointer}
 #nav{left:12px;top:calc(66px + env(safe-area-inset-top,0px));bottom:70px;width:min(230px,calc(100vw - 24px));overflow:auto;padding:8px;z-index:3}
-#nav h3{font:600 15px Georgia,serif;color:var(--sun);margin:10px 6px 3px}#nav button{display:block;width:100%;text-align:left;border-radius:8px}
-#gq{background:#0b1022;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 12px;width:130px;font:inherit}
+#nav h3{font:600 15px var(--fd);color:var(--sun);margin:10px 6px 3px}#nav button{display:block;width:100%;text-align:left;border-radius:8px}
+#gq{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 12px;width:130px;font:inherit}
 #gr{right:12px;top:calc(60px + env(safe-area-inset-top,0px));width:min(280px,calc(100vw - 24px));max-height:50vh;overflow:auto;padding:6px;z-index:6}#gr button{display:block;width:100%;text-align:left;border-radius:8px}
 #tour{left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100vw - 24px));padding:10px 16px;text-align:center;z-index:3}#tour button{border-color:var(--line);margin:6px 4px 0}
 #info{right:12px;top:calc(66px + env(safe-area-inset-top,0px));width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 150px);overflow:auto;padding:14px}
-#info h2{font:600 24px Georgia,serif;margin:0}#tp{color:var(--sun);font-size:13px}#pv{width:100%;height:110px;border-radius:10px;background:#02030a;margin:8px 0;display:block}
-dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}dt{color:var(--mut)}dd{margin:0;text-align:right}
+#info h2{font:600 24px var(--fd);margin:0}#tp{color:var(--sun);font-size:13px}#pv{width:100%;height:110px;border-radius:10px;background:#02030a;margin:8px 0;display:block}
+dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}dt{color:var(--mut)}dd{margin:0;text-align:right;font-family:var(--fm);font-size:12.5px}
 #x{position:absolute;right:6px;top:6px;padding:3px 9px}.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.acts button{border-color:var(--line)}
-#disc{inset:0;border-radius:0;overflow:auto;padding:24px 20px 90px;z-index:5;background:rgba(3,4,11,.92)}
-#disc .in{max-width:720px;margin:0 auto}#disc h2{font:600 28px Georgia,serif;margin:0 0 6px}
+#disc{inset:0;border-radius:0;overflow:auto;padding:24px 20px 90px;z-index:5;background:var(--disc)}
+#disc .in{max-width:720px;margin:0 auto}#disc h2{font:600 28px var(--fd);margin:0 0 6px}
 .row{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:4px 16px;padding:11px 0;border-top:1px solid var(--line)}
-.row b{font:600 22px Georgia,serif;color:var(--sun)}.row i{display:block;font-style:normal;color:var(--mut);font-size:13px}
+.row b{font:600 22px var(--fd);color:var(--sun)}.row i{display:block;font-style:normal;color:var(--mut);font-size:13px}
 [hidden]{display:none!important}
-.lb{position:fixed;left:0;top:0;font-size:11px;color:#dbe4ff;text-shadow:0 1px 5px #000;pointer-events:none;white-space:nowrap;will-change:transform}
+.lb{position:fixed;left:0;top:0;font-size:11px;color:var(--lbl);text-shadow:0 1px 5px #000;pointer-events:none;white-space:nowrap;will-change:transform}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .45s;z-index:4}
-#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:70px;color:var(--mut);font-size:13px;pointer-events:none;transition:opacity .8s;text-align:center}
+#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:70px;color:var(--hint);font-size:13px;pointer-events:none;transition:opacity .8s;text-align:center}
 #skyc{left:50%;transform:translateX(-50%);top:calc(66px + env(safe-area-inset-top,0px));gap:8px;padding:6px 10px;align-items:center;font-size:13px;color:var(--mut);flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px)}
-#skyc:not([hidden]){display:flex}select,input[type=datetime-local],#eq{background:#0b0f20;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font:inherit}
+#skyc:not([hidden]){display:flex}select,input[type=datetime-local],#eq{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font:inherit}
 #exo{left:12px;top:calc(66px + env(safe-area-inset-top,0px));bottom:70px;width:min(310px,calc(100vw - 24px));padding:8px;overflow:auto;z-index:3}#exo input{width:100%;box-sizing:border-box;padding:7px 9px}
-#el button{display:block;width:100%;text-align:left;border-radius:8px;font-size:13px}#el small{color:var(--mut)}
+
 </style></head><body>
 <div id="labels"></div>
 <div id="hud" class="p"><div id="st"></div><div id="rd"></div></div>
@@ -42,12 +70,12 @@ dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-
 <aside id="nav" class="p" hidden></aside>
 <div id="gr" class="p" hidden></div>
 <div id="tour" class="p" hidden><div id="tt"></div><button id="tn">Next</button><button id="ts">Stop tour</button></div>
-<aside id="info" class="p" hidden><button id="x" aria-label="Close">✕</button><div id="tp"></div><h2 id="nm"></h2><canvas id="pv" width="300" height="110"></canvas><p id="ds" style="margin:6px 0;color:#cfd6ea"></p><dl id="rw"></dl><div class="acts"><button id="go">Fly here</button><button id="land" hidden>Land on surface</button></div></aside>
+<aside id="info" class="p" hidden><button id="x" aria-label="Close">✕</button><div id="tp"></div><h2 id="nm"></h2><canvas id="pv" width="300" height="110"></canvas><p id="ds" style="margin:6px 0;color:var(--ink2)"></p><dl id="rw"></dl><div class="acts"><button id="go">Fly here</button><button id="land" hidden>Land on surface</button></div></aside>
 <section id="disc" class="p" hidden><div class="in"><button id="dx" style="float:right;border-color:var(--line)">Close</button><h2>What we have discovered</h2><div id="dl"></div><p style="color:var(--mut);font-size:12px">Real counts as of November 2026; they keep growing. Distances between objects here are compressed so you can travel; the numbers in each card are the real ones. Deep-field galaxies are generated for illustration.</p></div></section>
-<div id="dock" class="p"><label><input id="cg" type="checkbox" checked>Galaxies</label><label><input id="cc" type="checkbox" checked>Constellations</label><label>Speed <input id="sp" type="range" min="0" max="4" step=".2" value="1" style="width:80px"></label></div>
+<div id="dock" class="p"><label><input id="cg" type="checkbox" checked>Galaxies</label><label><input id="cc" type="checkbox" checked>Constellations</label><label>Theme <select id="th" aria-label="Theme"></select></label><label>Speed <input id="sp" type="range" min="0" max="4" step=".2" value="1" style="width:80px"></label></div>
 <div id="hint">Scroll to zoom · drag to orbit · click anything to fly there</div>
 <div id="skyc" class="p" hidden><select id="loc" title="Where you stand"><option value="23.8103,90.4125,Dhaka">Dhaka</option><option value="51.5074,-0.1278,London">London</option><option value="40.7128,-74.006,New York">New York</option><option value="-33.8688,151.2093,Sydney">Sydney</option><option value="0,0,Equator">Equator</option></select><input id="dt" type="datetime-local" title="Your device’s local time"><button id="now">Now</button><select id="tsp"><option value="0">Paused</option><option value="1">Real time</option><option value="600" selected>10 min / sec</option><option value="3600">1 hour / sec</option><option value="86400">1 day / sec</option></select><label><input id="ch" type="checkbox" checked> Planet hosts</label></div>
-<section id="exo" class="p" hidden><input id="eq" placeholder="Search planet or star…"><div id="en" style="color:var(--mut);font-size:12px;margin:6px 2px"></div><div id="el"></div></section>
+<section id="exo" class="p" hidden><input id="eq" placeholder="Search planet or star…"><div id="en" style="color:var(--mut);font-size:12px;margin:6px 2px"></div><div id="lg"><span><i style="background:#6fb3ff"></i>Earth-sized</span><span><i style="background:#7fd6a8"></i>Super-Earth</span><span><i style="background:#6a8cff"></i>Neptune-like</span><span><i style="background:#e0b080"></i>Gas giant</span></div><div id="el"></div></section>
 <div id="fade"></div>
 <script src="exodata.js" onerror="void 0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -97,7 +125,7 @@ const PL=[['mercury','Mercury',.387,88,58.6,2440,.55,'#b8aa9a','167','3.7','176 
 const items=[],byId={};const add=o=>{items.push(o);byId[o.id]=o;return o};
 const space=new THREE.Group(),celestial=new THREE.Group();scene.add(space,celestial);
 /* Sun */
-const sunTex=makeTex('sun',3),sunM=new THREE.Mesh(new THREE.SphereGeometry(5,48,32),new THREE.MeshBasicMaterial({map:T(sunTex)}));space.add(sunM,spr(0xffb347,34,.9),spr(0xffe2a0,16,.8));
+const sunTex=makeTex('sun',3),sunM=new THREE.Mesh(new THREE.SphereGeometry(5,48,32),new THREE.MeshBasicMaterial({map:T(sunTex)}));space.add(sunM,spr(0xff8a3c,52,.1),spr(0xffb347,38,1),spr(0xffe2a0,18,.9));
 add({id:'sun',name:'Sun',kind:'planet',type:'G-type star',obj:sunM,r:5,fly:16,tex:sunTex,col:'#ffd27a',desc:'Holds 99.8% of the Solar System’s mass. Every second it fuses about 600 million tonnes of hydrogen into helium.',rows:[['Diameter','1,392,700 km'],['Surface temp','≈ 5,500 °C'],['Light to Earth','8 min 20 s']]});
 /* Planets */
 const planets={};
@@ -270,7 +298,7 @@ function visit(it){select(it);if(!sky)flyTo(it)}
 function fade(fn){$('fade').style.opacity=1;setTimeout(()=>{fn();$('fade').style.opacity=0},470)}
 let landing=false;
 function enterSky(){if(sky||landing)return;landing=true;fade(()=>{landing=false;sky=true;space.visible=false;ground.visible=true;skyObjs.visible=true;celestial.scale.setScalar(400);celestial.position.set(0,0,0);controls.enabled=false;skyLight.visible=true;sunLight.visible=false;camera.fov=75;camera.updateProjectionMatrix();camera.position.set(0,0,0);$('bs').textContent='Leave surface';$('skyc').hidden=false;$('hint').textContent='Drag to look around · scroll out to leave · click any star or planet';$('hint').style.opacity=1;$('land').hidden=true;focus=byId.earth})}
-function exitSky(){if(!sky)return;fade(()=>{sky=false;space.visible=true;ground.visible=false;skyObjs.visible=false;celestial.quaternion.identity();controls.enabled=true;skyLight.visible=false;sunLight.visible=true;camera.fov=55;camera.updateProjectionMatrix();document.body.style.background='#02030a';
+function exitSky(){if(!sky)return;fade(()=>{sky=false;space.visible=true;ground.visible=false;skyObjs.visible=false;celestial.quaternion.identity();controls.enabled=true;skyLight.visible=false;sunLight.visible=true;camera.fov=55;camera.updateProjectionMatrix();document.body.style.background='';lastBg='';
  const e=planets.earth.grp.position;camera.position.copy(e).add(V(0,2.2,4.5));controls.target.copy(e);prev.copy(e);focus=byId.earth;controls.minDistance=1.25;bgStars.material.opacity=midStars.material.opacity=1;gmat.color.set(0x04060b);$('bs').textContent='Land on Earth';$('skyc').hidden=true})}
 $('bs').onclick=()=>sky?exitSky():(focus===byId.earth?enterSky():(visit(byId.earth),setTimeout(enterSky,2900)));
 $('land').onclick=enterSky;
@@ -374,7 +402,7 @@ const CUR=[['51 Pegasi b','51 Pegasi',50,1995,'Radial Velocity',null,149,4.23,34
 const EXFULL=!!(window.EXO&&window.EXO.length),EXOD=EXFULL?window.EXO:CUR;
 const cls=r=>r==null?'Planet':r<1.25?'Earth-sized':r<2?'Super-Earth':r<6?'Neptune-like':'Gas giant',CC2={'Earth-sized':'#6fb3ff','Super-Earth':'#7fd6a8','Neptune-like':'#6a8cff','Gas giant':'#e0b080','Planet':'#bbbbbb'};
 const exoItem=e=>{const[n,h,ly,y,m,r,ms,pd]=e,c=cls(r);return{id:'x'+n,name:n,kind:'exo',type:'Exoplanet · '+c,col:CC2[c],pr:Math.sqrt(r||3)*2.5,desc:(e[11]||n+' orbits the star '+h+'.')+' Discovered in '+(y||'?')+' by the '+(m||'unknown')+' method.',rows:[['Host star',h],['Distance',ly?ly+' light-years':'unknown'],['Radius',r?r.toFixed(2)+' × Earth':'unknown'],['Mass',ms?ms.toFixed(1)+' × Earth':'unknown'],['Orbit',pd?pd.toFixed(2)+' days':'unknown']]}};
-function renderExo(q){q=(q||'').toLowerCase();const L=EXOD.filter(e=>!q||(e[0]+' '+e[1]).toLowerCase().includes(q));$('en').textContent=(EXFULL?(window.EXSRC||'NASA Exoplanet Archive'):'13 famous planets · run exoplanets.py for all')+' · '+L.length+' match';$('el').innerHTML=L.slice(0,150).map(e=>'<button data-i="'+EXOD.indexOf(e)+'">'+e[0]+' <small>'+e[1]+(e[2]?' · '+e[2]+' ly':'')+'</small></button>').join('')}
+const MB=m=>({'Transit':'TR','Radial Velocity':'RV','Imaging':'IMG','Microlensing':'ML','Astrometry':'AST'}[m]||(m&&/timing/i.test(m)?'TIM':m?m.slice(0,3).toUpperCase():'?'));const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));function renderExo(q){q=(q||'').toLowerCase();const L=EXOD.filter(e=>!q||(e[0]+' '+e[1]).toLowerCase().includes(q));$('en').textContent=(EXFULL?(window.EXSRC||'NASA Exoplanet Archive'):'13 famous planets · run exoplanets.py for all')+' · '+L.length+' match';$('el').innerHTML=L.slice(0,150).map(e=>{const c=cls(e[5]),w=e[2]?Math.min(100,Math.max(3,Math.round(100*Math.log10(Math.max(e[2],1))/Math.log10(30000)))):0;return '<button data-i="'+EXOD.indexOf(e)+'"><span class="dot" style="background:'+CC2[c]+'" title="'+c+'"></span><span class="nm2">'+esc(e[0])+'</span><span class="bd" title="'+esc(e[4]||'Unknown method')+'">'+MB(e[4])+'</span><span class="sub">'+esc(e[1])+(e[2]?' · '+Number(e[2]).toLocaleString('en-US')+' ly':'')+'</span><span class="dbar"><i style="width:'+w+'%"></i></span></button>'}).join('')}
 $('be').onclick=()=>{$('exo').hidden=!$('exo').hidden;$('nav').hidden=true;if(!$('exo').hidden)renderExo($('eq').value)};
 $('eq').oninput=e=>renderExo(e.target.value);$('el').onclick=e=>{const b=e.target.closest('button');if(b)select(exoItem(EXOD[+b.dataset.i]))};
 $('bn').onclick=()=>{$('nav').hidden=!$('nav').hidden;$('exo').hidden=true};
@@ -400,4 +428,17 @@ function tourStop(){clearTimeout(tT);tI=-1;$('tour').hidden=true}
 function tourNext(){clearTimeout(tT);tI++;if(tI>=TOUR.length){tourStop();return}const t=TOUR[tI];visit(byId[t[0]]);$('tt').textContent=(tI+1)+'/'+TOUR.length+' · '+t[1];$('tour').hidden=false;tT=setTimeout(tourNext,9500)}
 $('bt').onclick=()=>{if(tI>=0)return;const go=()=>{$('nav').hidden=true;tourNext()};if(sky){exitSky();setTimeout(go,650)}else go()};$('tn').onclick=tourNext;$('ts').onclick=tourStop;
 select(byId.earth);flyTo(byId.earth);frame();
-</script></body></html>
+</script><script>
+(function(){
+ const T=[['space','Deep Space'],['nebula','Nebula'],['mission','Mission Control'],['day','Daylight panels']],s=document.getElementById('th');
+ let cur='space';try{cur=localStorage.getItem('cosmos-theme')||'space'}catch(e){}
+ if(!T.some(x=>x[0]===cur))cur='space';
+ s.innerHTML=T.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');
+ const apply=v=>{document.documentElement.dataset.theme=v;s.value=v;try{localStorage.setItem('cosmos-theme',v)}catch(e){}};
+ s.onchange=e=>apply(e.target.value);apply(cur);
+ [['bn','nav'],['be','exo'],['bd','disc'],['bt','tour']].forEach(([b,p])=>{
+  const el=document.getElementById(p),bt=document.getElementById(b),f=()=>bt.classList.toggle('on',!el.hidden);
+  new MutationObserver(f).observe(el,{attributes:true,attributeFilter:['hidden']});f()});
+})();
+</script>
+</body></html>
