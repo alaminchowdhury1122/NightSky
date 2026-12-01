@@ -63,7 +63,7 @@ dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-
 #skyc:not([hidden]){display:flex}select,input[type=datetime-local],#eq{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font:inherit}
 #exo{left:12px;top:calc(66px + env(safe-area-inset-top,0px));bottom:70px;width:min(310px,calc(100vw - 24px));padding:8px;overflow:auto;z-index:3}#exo input{width:100%;box-sizing:border-box;padding:7px 9px}
 
-#attr{position:fixed;left:12px;bottom:calc(6px + env(safe-area-inset-bottom,0px));font-size:10px;color:var(--hint);opacity:0;transition:opacity .5s;pointer-events:none;z-index:2}</style></head><body>
+#attr{position:fixed;left:12px;bottom:calc(6px + env(safe-area-inset-bottom,0px));font-size:10px;color:var(--hint);opacity:0;transition:opacity .5s;pointer-events:none;z-index:2;max-width:60vw}#sv{left:12px;bottom:34px;padding:8px 14px;z-index:4;cursor:pointer;border-radius:99px;color:var(--ink)}#sv[hidden],#svp[hidden]{display:none}#sv.on{border-color:var(--acc);color:var(--acc)}#svp{inset:64px 10% 72px 10%;z-index:6;display:flex;flex-direction:column;overflow:hidden}#detb{position:fixed;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;padding:6px 12px;font-size:12px;border-radius:99px;background:var(--glass);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(10px);opacity:.92}#detb:hover{opacity:1} body.hideui .p,body.hideui #labels,body.hideui #hint{visibility:hidden!important}body.hideui #detb{opacity:.4;background:transparent;border-color:transparent}body.hideui #detb:hover{opacity:1;background:var(--glass);border-color:var(--line)}#svh{display:flex;gap:14px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}#svh b{flex:1;font-weight:600;font-size:13px}#svh a{color:var(--acc);font-size:12px;text-decoration:none}#svv{flex:1;position:relative;min-height:0;background:#000;display:flex}#svv canvas{position:static!important;inset:auto!important;width:100%;height:100%;display:block;touch-action:none}.svm{margin:auto;padding:24px;text-align:center;color:#dfe6f7;max-width:520px;line-height:1.6}.svm button{margin-top:10px;background:var(--hov);border:1px solid var(--line);color:inherit}.svf{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto}.svf img{max-width:100%;max-height:100%}</style></head><body>
 <div id="labels"></div>
 <div id="hud" class="p"><div id="st"></div><div id="rd"></div></div>
 <div id="bar" class="p"><input id="gq" placeholder="Search…" autocomplete="off" aria-label="Search"><button id="bn">Explore</button><button id="bd">Discoveries</button><button id="be">Exoplanets</button><button id="bt">Tour</button><button id="bs">Land on Earth</button></div>
@@ -76,7 +76,7 @@ dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-
 <div id="hint">Scroll to zoom · drag to orbit · click anything to fly there</div>
 <div id="skyc" class="p" hidden><select id="loc" title="Where you stand"><option value="23.8103,90.4125,Dhaka">Dhaka</option><option value="51.5074,-0.1278,London">London</option><option value="40.7128,-74.006,New York">New York</option><option value="-33.8688,151.2093,Sydney">Sydney</option><option value="0,0,Equator">Equator</option></select><input id="dt" type="datetime-local" title="Your device’s local time"><button id="now">Now</button><select id="tsp"><option value="0">Paused</option><option value="1">Real time</option><option value="600" selected>10 min / sec</option><option value="3600">1 hour / sec</option><option value="86400">1 day / sec</option></select><label><input id="ch" type="checkbox" checked> Planet hosts</label></div>
 <section id="exo" class="p" hidden><input id="eq" placeholder="Search planet or star…"><div id="en" style="color:var(--mut);font-size:12px;margin:6px 2px"></div><div id="lg"><span><i style="background:#6fb3ff"></i>Earth-sized</span><span><i style="background:#7fd6a8"></i>Super-Earth</span><span><i style="background:#6a8cff"></i>Neptune-like</span><span><i style="background:#e0b080"></i>Gas giant</span></div><div id="el"></div></section>
-<div id="fade"></div><div id="attr">Imagery © Esri, Maxar, Earthstar Geographics and the GIS User Community</div>
+<div id="fade"></div><div id="attr"></div><button id="sv" class="p" hidden>◉ Street view</button><div id="svp" class="p" hidden><div id="svh"><b id="svt"></b><a id="svo" target="_blank" rel="noopener">Open in Mapillary ↗</a><button id="svx" aria-label="Close">✕</button></div><div id="svv"></div></div><button id="detb" title="Show or hide all panels (H or F)">◧ Hide details</button>
 <script src="exodata.js" onerror="void 0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -203,10 +203,11 @@ void main(){
  vCol=aCol;vA=aA;vB=aB;}`;
 const GF=`uniform float uT;varying vec3 vCol;varying vec4 vA;varying vec4 vB;varying float vF;
 void main(){
- vec2 p=(gl_PointCoord-.5)*2.;
+ vec2 p=(gl_PointCoord-.5)*2.;float r0=length(p);
  float c=cos(vA.z),s=sin(vA.z);p=vec2(c*p.x+s*p.y,-s*p.x+c*p.y);p.y/=vA.y;
  float r=length(p);if(r>1.)discard;
  float th=atan(p.y,p.x)+vB.x*uT;
+ if(vA.w>4.5){float ph=exp(-pow((r0-.19)/.03,2.))*1.7;float dk=smoothstep(.22,.32,r)*smoothstep(1.,.5,r);float sw=.55+.45*cos(th*2.+log(r+.08)*5.);float dop=.35+.65*(.5+.5*cos(atan(p.y,p.x)-.7));float dsk=dk*pow(.3/max(r,.05),1.3)*sw*dop;float a=(ph+dsk*1.5)*smoothstep(.14,.2,r0)*(1.-smoothstep(.85,1.,r))*vF*vB.z;gl_FragColor=vec4(mix(vec3(1.,.5,.15),vec3(1.,.95,.88),clamp(ph*.7+dsk*.3,0.,1.)),a);return;}
  float sp=.5+.5*cos(vA.w*(th-2.4*log(r+.05)));
  float arm=mix(1.,sp,step(.5,vA.w)*smoothstep(.04,.3,r));
  float disc=exp(-r*3.2)*(.28+.72*arm);float core=exp(-r*r*60.)*1.4;
@@ -300,6 +301,16 @@ GD.slice(1).forEach(g=>g.obj.position.multiplyScalar(2.2));byId.bh_m87.obj.posit
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=(j*w+i)*4,r=px[k],g=px[k+1],b=px[k+2];if(b<g+25&&b<115&&r<190&&g>70&&Math.abs(j/h-.5)<.38){const n=fbm(i/w*40,j/h*20,40,3);if(n>.5&&rnd()<(n-.4)*1.05){o[k]=255;o[k+1]=190+rnd()*50;o[k+2]=110;o[k+3]=255}}}
  lx.putImageData(li,0,0);const m=planets.earth.mesh.material,sp=new THREE.Vector3();m.emissiveMap=T(lc);m.emissive=new THREE.Color(1,.85,.6);m.emissiveIntensity=1.3;
  m.onBeforeCompile=sh=>{sh.uniforms.sunV={value:sp};sh.fragmentShader='uniform vec3 sunV;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance*=smoothstep(.08,-.22,dot(normal,normalize(sunV+vViewPosition)));')};planets.earth.cityV=sp}
+/* ---- more black holes (real ones; distances are compressed in the scene, the numbers in each card are real) ---- */
+{const mk=(id,name,type,R,jet,inc,pos,desc,rows,par)=>{const g=blackHole(R,jet,inc);if(par){g.position.set(0,0,0);par.add(g)}else{g.position.copy(pos);space.add(g)}
+  EX.push([id,name,type,g,g.position,R,desc,rows]);add({id,name,kind:'exotic',type,obj:g,r:R,fly:R*7,col:'#ffb070',desc,rows})};
+ const gx=n=>{const g=GD.find(x=>x[1].indexOf(n)>=0);return g&&g.obj};
+ mk('bh_gaia1','Gaia BH1','Dormant stellar black hole',3,false,1.4,V(-70,6,80),'Found in 2022 from the wobble of a Sun-like star circling it. It is not feeding, so it gives off almost no light. When it was found it was the closest known black hole to Earth.',[['Mass','\u2248 9.6 Suns'],['Distance','\u2248 1,560 light-years']]);
+ mk('bh_gaia3','Gaia BH3','Dormant stellar black hole',4,false,1.4,V(95,-8,-120),'Announced in 2024. At about 33 Suns it was the most massive stellar black hole known in the Milky Way at the time, found from the motion of a distant old star.',[['Mass','\u2248 33 Suns'],['Distance','\u2248 1,900 light-years']]);
+ mk('bh_v404','V404 Cygni','Stellar black hole',4,false,1.45,V(-230,12,40),'One of the first stellar black holes to be confirmed, from its X-ray outbursts. A 2024 study found two more stars orbiting it, so it is a triple system.',[['Mass','\u2248 9 Suns'],['Distance','\u2248 7,800 light-years']]);
+ const A=gx('Andromeda');if(A)mk('bh_m31','Andromeda\u2019s black hole (M31*)','Supermassive black hole',10,false,1.3,null,'At the centre of the Andromeda Galaxy, which is moving toward the Milky Way.',[['Mass','\u2248 100\u2013200 million Suns'],['Distance','\u2248 2.5 million light-years']],A);
+ const S=gx('Sombrero');if(S)mk('bh_m104','Sombrero Galaxy\u2019s black hole (M104)','Supermassive black hole',12,false,1.2,null,'Its mass was measured in the 1990s from the speed of stars near the centre of the Sombrero Galaxy.',[['Mass','\u2248 1 billion Suns'],['Distance','\u2248 29 million light-years']],S);
+ mk('bh_ton618','TON 618','Ultramassive black hole (quasar)',80,true,1.1,V(-21000,9000,-22000),'A quasar powered by one of the heaviest black holes known, estimated at tens of billions of Suns. Its light left about 10 billion years ago.',[['Mass','\u2248 40\u201366 billion Suns (estimates vary)'],['Distance','\u2248 10 billion light-years']])}
 /* ground & sky-only objects */
 const ground=new THREE.Group();ground.visible=false;scene.add(ground);
 const gmat=new THREE.MeshBasicMaterial({color:0x04060b,side:THREE.DoubleSide});
@@ -323,7 +334,7 @@ const eclDir=(x,y,z)=>V(x,y*Math.sin(OBL)+z*Math.cos(OBL),-(y*Math.cos(OBL)-z*Ma
 let EXPN=0,auto=true,it_=0,focus=byId.sun,tw=null,sky=false,TT=0,spin=0,yaw=0,pitch=.35,SD0=Date.now(),SKT=0,TS=600,LOC=[23.8103,90.4125,'Dhaka'],speed=1,prev=new THREE.Vector3(),sel=null,tm=0,lastBg='';
 const YAX=V(0,1,0);const wp=it=>it.pos?(it.kind==='deep'?it.pos.clone().multiplyScalar(dfPts.scale.x).applyAxisAngle(YAX,(it.w||0)*UT):it.pos):it.obj.getWorldPosition(new THREE.Vector3());
 function flyTo(it){if(!it.fly)return;const P=wp(it),t0=controls.target.clone(),d0=camera.position.distanceTo(t0),dir=camera.position.clone().sub(t0).normalize();if(dir.lengthSq()<.01)dir.set(0,.4,1).normalize();
- tw={t:0,dur:2.6,t0,d0,d1:it.fly,dir,it};focus=it;controls.minDistance=Math.max(it.r*1.25,.3)}
+ tw={t:0,dur:2.6,t0,d0,d1:it.fly,dir,it};focus=it;controls.minDistance=Math.max(it.r*(it.kind==='galaxy'?.1:1.25),.3)}
 function select(it){sel=it;if(!it){$('info').hidden=true;return}$('tp').textContent=it.type||'';$('nm').textContent=it.name||'Unknown';$('ds').textContent=it.desc||'';$('rw').innerHTML=it.rows.concat(lightText(it)?[['Light takes to reach Earth',lightText(it)]]:[]).map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('');
  $('go').hidden=!it.fly;$('land').hidden=it.id!=='earth'||sky;$('info').hidden=false;$('info').scrollTop=0}
 function visit(it){select(it);if(!sky)flyTo(it)}
@@ -340,7 +351,7 @@ const cv=renderer.domElement;let dn=null,drag=false,pp={x:0,y:0};
 cv.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY,t:performance.now()};if(sky){drag=true;pp={x:e.clientX,y:e.clientY}}tw=null;$('hint').style.opacity=0;idle()});
 function idle(){auto=false;clearTimeout(it_);it_=setTimeout(()=>auto=true,6000)}
 addEventListener('pointermove',e=>{if(!sky||!drag)return;yaw-=(e.clientX-pp.x)*.005;pitch=clamp(pitch+(e.clientY-pp.y)*.005,-.05,1.5);pp={x:e.clientX,y:e.clientY}});
-addEventListener('pointerup',e=>{drag=false;if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&e.target===cv){const it=hit(e.clientX,e.clientY);if(it){if(!(it===byId.earth&&focus===byId.earth&&earthAlt<.8&&!sky)){select(it);if(!sky)flyTo(it)}}else select(null)}dn=null});
+addEventListener('pointerup',e=>{drag=false;if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&e.target===cv){const it=hit(e.clientX,e.clientY);if(it){if(!(CB&&it===focus&&bodyAlt<.8&&!sky)){select(it);if(!sky)flyTo(it)}}else select(null)}dn=null});
 cv.addEventListener('wheel',e=>{tw=null;idle();$('hint').style.opacity=0;if(sky){if(e.deltaY>0&&camera.fov>=88)exitSky();camera.fov=clamp(camera.fov+e.deltaY*.04,25,90);camera.updateProjectionMatrix()}},{passive:true});
 function hit(x,y){let b=null,bs=1e9;const pxr=Math.tan(camera.fov*Math.PI/360),W=innerWidth,H=innerHeight;
  for(const it of items){const kind=it.kind;if(sky?(kind!=='star'&&kind!=='planetsky'):(kind==='planetsky'||kind==='deep'&&!gal.visible||kind==='galaxy'&&!gal.visible))continue;
@@ -367,16 +378,16 @@ function preview(it,t){const w=300,h=110,cx=w/2,cy=h/2;pv.fillStyle='#02030a';pv
 /* ---------- loop ---------- */
 const clock=new THREE.Clock(),tmp=new THREE.Vector3();
 function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.1);tm+=dt;
- TT+=dt*(sky?0:speed*20*(1-earthK));if(sky)SKT+=dt*TS/86400;
- for(const id in planets){const p=planets[id],a=hel(id,DNOW+TT).lam;p.grp.position.set(Math.cos(a)*p.R,0,Math.sin(a)*p.R);{const A=TAU*TT/Math.abs(p.rot)*Math.sign(p.rot)*.02+tm*.05*Math.sign(p.rot);if(id==='earth'){p.sa=(p.sa||0)+(A-(p.la===undefined?A:p.la))*(1-earthK);p.la=A;p.mesh.rotation.y=sky?0:p.sa}else p.mesh.rotation.y=sky?0:A}if(p.clouds)p.clouds.rotation.y=tm*.07}
+ TT+=dt*(sky?0:speed*20*(1-bodyK));if(sky)SKT+=dt*TS/86400;
+ for(const id in planets){const p=planets[id],a=hel(id,DNOW+TT).lam;p.grp.position.set(Math.cos(a)*p.R,0,Math.sin(a)*p.R);{const A=TAU*TT/Math.abs(p.rot)*Math.sign(p.rot)*.02+tm*.05*Math.sign(p.rot),K=bodyKs[id]||0;p.sa=(p.sa||0)+(A-(p.la===undefined?A:p.la))*(1-K);p.la=A;p.mesh.rotation.y=sky?0:p.sa}if(p.clouds)p.clouds.rotation.y=tm*.07}
  MM.forEach(o=>{const a=(DNOW+TT)/o.g[2]*TAU;o.m.position.set(Math.cos(a)*o.g[3],0,-Math.sin(a)*o.g[3])});
  {let M=TAU*((DNOW+TT-HAL.d0)/HAL.P);M-=TAU*Math.floor(M/TAU);let E=Math.PI;for(let i=0;i<14;i++)E-=(E-HAL.e*Math.sin(E)-M)/(1-HAL.e*Math.cos(E));const h=halAt(E),dr=h.p.clone().normalize(),L=clamp(80/(h.r+.8),4,90);halG.position.copy(h.p);halTail.scale.set(1,L,1);halTail.position.copy(dr.clone().multiplyScalar(L/2));halTail.quaternion.setFromUnitVectors(V(0,-1,0),dr);halTail.material.opacity=.45*clamp(1.5-h.r/8,0,1)}
  {const dd=camera.position.length(),c=V(0,0,0).project(camera),on=!sky&&c.z<1&&dd>200&&dd<4000;here.visible=on;here.scale.setScalar(clamp(dd*.05,30,160));hereL.style.opacity=on?.9:0;if(on)hereL.style.transform='translate('+((c.x+1)/2*innerWidth+10)+'px,'+((1-c.y)/2*innerHeight-10)+'px)'}
- {const ep=planets.earth.grp.position,ma=TAU*TT/27.32;planets.earth.moon.position.set(ep.x+Math.cos(ma)*3,0,ep.z+Math.sin(ma)*3)}
+ {const ep=planets.earth.grp.position,ma=TAU*TT/27.32;planets.earth.moon.position.set(ep.x+Math.cos(ma)*3,0,ep.z+Math.sin(ma)*3);planets.earth.moon.rotation.y=Math.PI-ma}
  byId.sun.obj.rotation.y=tm*.02;
  bgStars.material.size=2.4+Math.sin(tm*2.3)*.3;
  if(!sky){const s=Math.max(speed,.3);gal.children.forEach((g,i)=>{if(g.userData.pt)g.userData.pt.rotation.y+=dt*s*(.05+(i%3)*.02)});belt.rotation.y+=dt*s*.04;EXPN+=dt*s*.004;dfPts.scale.setScalar(1+EXPN);UT+=dt*s;orbitGalaxies()}
- controls.autoRotate=auto&&!tw&&!sky&&earthAlt>.6;
+ controls.autoRotate=auto&&!tw&&!sky&&bodyAlt>.6;
  if(sky){/* Earth spin + observer at 40°N */
   const lat=LOC[0]*D2R,dd=jd2d(SD0+SKT*86400000);spin=(280.46061837+360.98564736629*dd+LOC[1])*D2R;const qy=new THREE.Quaternion().setFromAxisAngle(V(0,1,0),-spin),qz=new THREE.Quaternion().setFromAxisAngle(V(0,0,1),Math.PI/2-lat);celestial.quaternion.copy(qz).multiply(qy);
   const Eh=hel('earth',dd),Ex=Eh.r*Math.cos(Eh.lam),Ey=Eh.r*Math.sin(Eh.lam),sd=eclDir(-Ex,-Ey,0);sunSky.position.copy(sd);sunCore.position.copy(sd);sunHalo.position.copy(sd);skyLight.position.copy(sd.clone().multiplyScalar(100));
@@ -395,10 +406,10 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
   const P=wp(focus);
   if(tw){tw.t+=dt/tw.dur;const e=sm(tw.t);const tgt=tw.t0.clone().lerp(P,e),d=tw.d0*Math.pow(tw.d1/tw.d0,e);controls.target.copy(tgt);camera.position.copy(tgt).addScaledVector(tw.dir,d);if(tw.t>=1){tw=null;prev.copy(P)}}
   else{tmp.copy(P).sub(prev);if(prev.lengthSq()>0)camera.position.add(tmp);controls.target.copy(P);prev.copy(P)}
-  earthZoomStep(dt);controls.update();const dist=camera.position.distanceTo(P);earthFrame(dt,dist);
-  const d0=camera.position.length();$('st').textContent=d0<140?(earthAlt<1.4?'Earth':'Solar System'):d0<1500?'Milky Way':d0<3e4?'Intergalactic space':d0<1.5e6?'Galaxy clusters':d0<1e8?'Superclusters':'The cosmic web';
+  bodyZoomStep(dt);controls.update();const dist=camera.position.distanceTo(P);bodyFrame(dt,dist);
+  const d0=camera.position.length();$('st').textContent=d0<140?(bodyAlt<1.4?bodyName:'Solar System'):d0<1500?'Milky Way':d0<3e4?'Intergalactic space':d0<1.5e6?'Galaxy clusters':d0<1e8?'Superclusters':'The cosmic web';
   const pl=planets[focus.id],lt=pl?pl.a*8.317:0;$('rd').textContent=focus.name+(focus.rows&&focus.rows[0]?' · '+focus.rows[0][0]+': '+focus.rows[0][1]:'')+(lt?' · sunlight takes '+(lt>=60?(lt/60).toFixed(1)+' hours':Math.floor(lt)+' min '+Math.round((lt%1)*60)+' s')+' to reach it':(lightText(focus)?' · light takes '+lightText(focus)+' to reach Earth':''))}
- if(!sky&&earthHud&&focus===byId.earth)$('rd').textContent=earthHud;gms.forEach((m,i)=>{const g=GM[i],a=tm*TAU/(g[2]*3)+i,J=planets.jupiter.grp.position;m.position.set(J.x+Math.cos(a)*g[3],J.y,J.z+Math.sin(a)*g[3])});
+ if(!sky&&bodyHud&&CB)$('rd').textContent=bodyHud;gms.forEach((m,i)=>{const g=GM[i],a=tm*TAU/(g[2]*3)+i,J=planets.jupiter.grp.position;m.position.set(J.x+Math.cos(a)*g[3],J.y,J.z+Math.sin(a)*g[3])});
  LB.sun.textContent=camera.position.length()>260?'Sun · you are here':'Sun';
  {const px=Math.tan(camera.fov*Math.PI/360),H2=innerHeight/2;gal.children.forEach(g=>{const u=g.userData;if(!u.pt)return;const rpx=u.R/(camera.position.distanceTo(g.getWorldPosition(new THREE.Vector3()))*px)*H2;u.pt.material.opacity=clamp(rpx/110,.07,.6);u.pt.material.size=clamp(rpx/60,.8,1.9);u.gl.material.opacity=.3*clamp(rpx/50,.12,1)})}
  planets.earth.cityV.set(0,0,0).applyMatrix4(camera.matrixWorldInverse);
@@ -449,7 +460,7 @@ $('ch').onchange=e=>{if(hostPts)hostPts.visible=e.target.checked};
 const gq=$('gq'),gr=$('gr');
 function gsearch(){const q=gq.value.trim().toLowerCase();if(q.length<2){gr.hidden=true;return}const A=[];
  for(const it of items){if(it.kind==='deep'||it.kind==='planetsky'||!it.name)continue;if((it.name+' '+(it.type||'')).toLowerCase().includes(q)){A.push(['i',it,it.name,it.type]);if(A.length>7)break}}
- for(const p of PLACES)if(p[0].toLowerCase().includes(q))A.unshift(['p',p,p[0],'Place on Earth']);let n=0;for(let i=0;i<EXOD.length&&n<8;i++){const e=EXOD[i];if((e[0]+' '+e[1]).toLowerCase().includes(q)){A.push(['e',i,e[0],'Exoplanet']);n++}}
+ for(const p of PLACES)if(p[0].toLowerCase().includes(q))A.unshift(['p',p,p[0],'Place on '+BCFG[p[3]||'earth'].label]);let n=0;for(let i=0;i<EXOD.length&&n<8;i++){const e=EXOD[i];if((e[0]+' '+e[1]).toLowerCase().includes(q)){A.push(['e',i,e[0],'Exoplanet']);n++}}
  gr.innerHTML=A.map((a,k)=>'<button data-k="'+k+'">'+a[2]+' <span style="color:var(--mut);font-size:12px">'+(a[3]||'')+'</span></button>').join('')||'<div style="padding:8px;color:var(--mut)">No match</div>';gr._A=A;gr.hidden=false}
 gq.oninput=gsearch;gq.onkeydown=e=>{if(e.key==='Enter'){const b=gr.querySelector('button');if(b)b.click()}if(e.key==='Escape')gr.hidden=true};
 gr.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=gr._A[+b.dataset.k];gr.hidden=true;gq.value='';if(sky)exitSky();setTimeout(()=>{if(a[0]==='i')visit(a[1]);else if(a[0]==='p')goPlace(a[1]);else select(exoItem(EXOD[a[1]]))},sky?600:0)};
@@ -458,97 +469,161 @@ let tI=-1,tT=0;
 function tourStop(){clearTimeout(tT);tI=-1;$('tour').hidden=true}
 function tourNext(){clearTimeout(tT);tI++;if(tI>=TOUR.length){tourStop();return}const t=TOUR[tI];visit(byId[t[0]]);$('tt').textContent=(tI+1)+'/'+TOUR.length+' · '+t[1];$('tour').hidden=false;tT=setTimeout(tourNext,9500)}
 $('bt').onclick=()=>{if(tI>=0)return;const go=()=>{$('nav').hidden=true;tourNext()};if(sky){exitSky();setTimeout(go,650)}else go()};$('tn').onclick=tourNext;$('ts').onclick=tourStop;
-/* ===================== real Earth (satellite tiles) ===================== */
-let earthK=0,earthAlt=99,earthHud='',lastCF=1,PTW=null;
-const ET={g:new THREE.Group(),map:new Map(),need:[],act:0,fr:0,shown:new Set(),MAXZ:18,MAXLOAD:420,L:0,dirty:true,zmax:0,any:false,base:planets.earth.mesh,caps:[]};
-ET.base.geometry.scale(.996,.996,.996);ET.base.add(ET.g);
-const ET_URL=(z,x,y)=>'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+z+'/'+y+'/'+x;
-const ET_ANIS=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+/* ===================== real surfaces: Earth, Moon and Mars (satellite tiles) ===================== */
+let bodyK=0,bodyAlt=99,bodyHud='',bodyName='',lastCF=1,PTW=null,CB=null,_lastAlt=99,_attrTxt='';
+const bodyKs={};
+const TREK=(b,l)=>(z,x,y)=>'https://trek.nasa.gov/tiles/'+b+'/EQ/'+l+'/1.0.0/default/default028mm/'+z+'/'+y+'/'+x+'.jpg';
+const BCFG={
+ earth:{item:'earth',label:'Earth',Rm:6371000,scheme:'merc',maxZ:18,mesh:()=>planets.earth.mesh,url:(z,x,y)=>'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+z+'/'+y+'/'+x,credit:'Imagery \u00a9 Esri, Maxar, Earthstar Geographics and the GIS User Community'},
+ moon:{item:'moon',label:'the Moon',Rm:1737400,scheme:'eqc',maxZ:8,mesh:()=>planets.earth.moon,url:TREK('Moon','LRO_WAC_Mosaic_Global_303ppd_v02'),credit:'Imagery: NASA / GSFC / Arizona State University (LRO WAC), via NASA Moon Trek'},
+ mars:{item:'mars',label:'Mars',Rm:3389500,scheme:'eqc',maxZ:8,mesh:()=>planets.mars.mesh,url:TREK('Mars','Viking_MDIM21_ClrMosaic_global_232m'),credit:'Imagery: NASA / JPL / USGS (Viking MDIM 2.1), via NASA Mars Trek'}
+};
+const BODIES={},ET_ANIS=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 const etMerc=(y,n)=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)));
+const etLat=(B,yf,rows)=>B.c.scheme==='merc'?etMerc(yf,rows):Math.PI/2-Math.PI*yf/rows;
 const etLL=(lat,lon,o)=>{const c=Math.cos(lat);o[0]=c*Math.cos(lon);o[1]=Math.sin(lat);o[2]=-c*Math.sin(lon)};
-const _o=[0,0,0],_cd=new THREE.Vector3(),_sph=new THREE.Sphere(),_fr=new THREE.Frustum(),_m4=new THREE.Matrix4(),_q=new THREE.Quaternion();
-function etTile(z,x,y){const key=z+'/'+x+'/'+y;let t=ET.map.get(key);if(t)return t;
- const n=1<<z,lon0=x/n*TAU-Math.PI,lon1=(x+1)/n*TAU-Math.PI,lat0=etMerc(y,n),lat1=etMerc(y+1,n),latc=etMerc(y+.5,n),lonc=(lon0+lon1)/2;
+const _bc=document.createElement('canvas');_bc.width=_bc.height=32;const _bx=_bc.getContext('2d',{willReadFrequently:true});
+function etBlank(im){try{_bx.drawImage(im,0,0,32,32);const d=_bx.getImageData(0,0,32,32).data,n=d.length/4;let gr=0,m=0,m2=0;for(let i=0;i<d.length;i+=4){const r=d[i];if(Math.abs(r-d[i+1])<7&&Math.abs(d[i+1]-d[i+2])<7)gr++;m+=r;m2+=r*r}m/=n;const sd=Math.sqrt(Math.max(0,m2/n-m*m));return gr/n>.96&&m>170&&m<215&&sd<16}catch(e){return false}}
+const _o=[0,0,0],_cd=new THREE.Vector3(),_cv=new THREE.Vector3(),_sph=new THREE.Sphere(),_fr=new THREE.Frustum(),_m4=new THREE.Matrix4(),_q=new THREE.Quaternion();
+for(const id in BCFG){const c=BCFG[id],mesh=c.mesh(),R=mesh.geometry.parameters.radius;mesh.geometry.scale(.996,.996,.996);
+ const g=new THREE.Group();g.scale.setScalar(R);mesh.add(g);
+ const mpp=2*Math.PI*c.Rm/(256*(c.scheme==='merc'?1<<c.maxZ:2<<c.maxZ));
+ const B={id,c,mesh,R,g,map:new Map(),need:[],act:0,fr:0,shown:new Set(),L:0,dirty:true,zmax:0,any:false,caps:[],hmin:Math.max(4e-5,.55*800*mpp/(1.04*c.Rm))};
+ B.roots=()=>c.scheme==='merc'?[etTile(B,0,0,0)]:[etTile(B,0,0,0),etTile(B,0,1,0)];BODIES[id]=B;
+ if(c.scheme==='merc'){const TH=Math.PI/2-85.0511*D2R;for(const s of[0,1]){const col=s?0xeef3f8:0xcfd9e3,m=new THREE.MeshStandardMaterial({color:col,roughness:1,emissive:col,emissiveIntensity:0});g.add(new THREE.Mesh(new THREE.SphereGeometry(1,48,4,0,TAU,s?Math.PI-TH:0,TH),m));B.caps.push([m,col])}}}
+function etTile(B,z,x,y){const key=z+'/'+x+'/'+y;let t=B.map.get(key);if(t)return t;
+ const rows=1<<z,cols=B.c.scheme==='merc'?rows:rows*2,lon0=x/cols*TAU-Math.PI,lon1=(x+1)/cols*TAU-Math.PI,latc=etLat(B,y+.5,rows),lonc=(lon0+lon1)/2;
  const c=new THREE.Vector3(Math.cos(latc)*Math.cos(lonc),Math.sin(latc),-Math.cos(latc)*Math.sin(lonc));let b=0;
- for(let j=0;j<=6;j++){const la=etMerc(y+j/6,n);for(let i=0;i<=6;i++){etLL(la,lon0+(lon1-lon0)*i/6,_o);b=Math.max(b,Math.hypot(_o[0]-c.x,_o[1]-c.y,_o[2]-c.z))}}
- t={key,z,x,y,c,b,ang:2*Math.asin(Math.min(1,b/2)),st:0,tex:null,mesh:null,used:0,lon0,lon1,err:0};ET.map.set(key,t);return t}
-const etKids=t=>[etTile(t.z+1,t.x*2,t.y*2),etTile(t.z+1,t.x*2+1,t.y*2),etTile(t.z+1,t.x*2,t.y*2+1),etTile(t.z+1,t.x*2+1,t.y*2+1)];
-function etLight(m,base){m.color.setScalar(base*(1-.9*ET.L));m.emissiveIntensity=.85*ET.L}
-function etBuild(t){const S=t.z<1?64:t.z<2?40:t.z<3?24:t.z<4?16:t.z<7?12:8,W=S+1,pos=[],uv=[],idx=[],N=1<<t.z;
- for(let j=0;j<=S;j++){const lat=etMerc(t.y+j/S,N);for(let i=0;i<=S;i++){etLL(lat,t.lon0+(t.lon1-t.lon0)*i/S,_o);pos.push(_o[0],_o[1],_o[2]);uv.push(i/S,1-j/S)}}
+ for(let j=0;j<=6;j++){const la=etLat(B,y+j/6,rows);for(let i=0;i<=6;i++){etLL(la,lon0+(lon1-lon0)*i/6,_o);b=Math.max(b,Math.hypot(_o[0]-c.x,_o[1]-c.y,_o[2]-c.z))}}
+ t={key,z,x,y,rows,cols,c,b,ang:2*Math.asin(Math.min(1,b/2)),st:0,tex:null,mesh:null,used:0,lon0,lon1,err:0};B.map.set(key,t);return t}
+const etKids=(B,t)=>[etTile(B,t.z+1,t.x*2,t.y*2),etTile(B,t.z+1,t.x*2+1,t.y*2),etTile(B,t.z+1,t.x*2,t.y*2+1),etTile(B,t.z+1,t.x*2+1,t.y*2+1)];
+function etLight(B,m,base){m.color.setScalar(base*(1-.9*B.L));m.emissiveIntensity=.85*B.L}
+function etBuild(B,t){const S=t.z<1?64:t.z<2?40:t.z<3?24:t.z<4?16:t.z<7?12:8,W=S+1,pos=[],uv=[],idx=[];
+ for(let j=0;j<=S;j++){const lat=etLat(B,t.y+j/S,t.rows);for(let i=0;i<=S;i++){etLL(lat,t.lon0+(t.lon1-t.lon0)*i/S,_o);pos.push(_o[0],_o[1],_o[2]);uv.push(i/S,1-j/S)}}
  for(let j=0;j<S;j++)for(let i=0;i<S;i++){const a=j*W+i,b=a+1,c=a+W,d=c+1;idx.push(a,c,b,b,c,d)}
  const nor=pos.slice(),per=[];for(let i=0;i<=S;i++)per.push(i);for(let j=1;j<=S;j++)per.push(j*W+S);for(let i=S-1;i>=0;i--)per.push(S*W+i);for(let j=S-1;j>=1;j--)per.push(j*W);
- const arc=TAU/N,sk=Math.pow(arc/S,2)*.5+1e-7,base=pos.length/3;
+ const sk=Math.pow(TAU/t.cols/S,2)*.5+1e-7,base=pos.length/3;
  for(const p of per){pos.push(pos[p*3]*(1-sk),pos[p*3+1]*(1-sk),pos[p*3+2]*(1-sk));nor.push(nor[p*3],nor[p*3+1],nor[p*3+2]);uv.push(uv[p*2],uv[p*2+1])}
  for(let k=0;k<per.length;k++){const k2=(k+1)%per.length;idx.push(per[k],base+k,per[k2],per[k2],base+k,base+k2)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeBoundingSphere();
- const m=new THREE.MeshStandardMaterial({map:t.tex,roughness:1,metalness:0,side:THREE.DoubleSide,emissive:0xffffff,emissiveMap:t.tex});etLight(m,1);
- t.mesh=new THREE.Mesh(g,m);ET.g.add(t.mesh)}
-/* Esri answers "Map data not yet available" with a normal 200 image where it has no detail. Spot that flat grey tile and treat it as missing. */
-function etPlaceholder(im){try{const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,16,16);const d=x.getImageData(0,0,16,16).data;let flat=0,sum=0,s2=0;
- for(let i=0;i<d.length;i+=4){if(Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])<7)flat++;const L=(d[i]+d[i+1]+d[i+2])/3;sum+=L;s2+=L*L}
- const mean=sum/256,sd=Math.sqrt(Math.max(0,s2/256-mean*mean));return flat>=248&&mean>150&&mean<225&&sd<14}catch(e){return false}}
-function etLoad(t){t.st=1;ET.act++;const im=new Image();im.crossOrigin='anonymous';
- im.onload=()=>{ET.act--;if(ET.map.get(t.key)!==t)return;if(etPlaceholder(im)){t.st=4;ET.dirty=true;return}const x=new THREE.Texture(im);x.encoding=THREE.sRGBEncoding;x.anisotropy=ET_ANIS;x.needsUpdate=true;t.tex=x;t.st=2;ET.dirty=true};
- im.onerror=()=>{ET.act--;t.st=3;t.err=performance.now();ET.dirty=true};im.src=ET_URL(t.z,t.x,t.y)}
-function etCulled(t,S){if(Math.acos(Math.min(1,S.dir.dot(t.c)))>S.hor+t.ang)return true;_sph.center.copy(t.c).applyMatrix4(S.mw);_sph.radius=t.b;return!_fr.intersectsSphere(_sph)}
-function etVisit(t,S,out){t.used=ET.fr;if(t.st===3&&performance.now()-t.err>20000)t.st=0;if(etCulled(t,S))return;
+ const m=new THREE.MeshStandardMaterial({map:t.tex,roughness:1,metalness:0,side:THREE.DoubleSide,emissive:0xffffff,emissiveMap:t.tex});etLight(B,m,1);
+ t.mesh=new THREE.Mesh(g,m);B.g.add(t.mesh)}
+function etLoad(B,t){t.st=1;B.act++;const im=new Image();im.crossOrigin='anonymous';
+ im.onload=()=>{B.act--;if(B.map.get(t.key)!==t)return;if(B.c.scheme==='merc'&&etBlank(im)){t.st=3;t.err=performance.now()+1e12;t.nodata=true;B.dirty=true;return}const x=new THREE.Texture(im);x.encoding=THREE.sRGBEncoding;x.anisotropy=ET_ANIS;x.needsUpdate=true;t.tex=x;t.st=2;B.dirty=true};
+ im.onerror=()=>{B.act--;t.st=3;t.err=performance.now();B.dirty=true};im.src=B.c.url(t.z,t.x,t.y)}
+function etCulled(t,S){if(Math.acos(Math.min(1,S.dir.dot(t.c)))>S.hor+t.ang)return true;_sph.center.copy(t.c).applyMatrix4(S.mw);_sph.radius=t.b*S.R;return!_fr.intersectsSphere(_sph)}
+function etVisit(B,t,S,out){t.used=B.fr;if(t.st===3&&performance.now()-t.err>20000)t.st=0;if(etCulled(t,S))return;
  const d=Math.max(S.cl.distanceTo(t.c)-t.b,S.h,1e-8),px=t.b*1.41/d*S.K;
- if(t.z<ET.MAXZ&&px>330){const live=[];for(const c of etKids(t)){if(etCulled(c,S))continue;live.push(c);if(c.st===0)ET.need.push(c)}
-  if(live.length&&live.every(c=>c.st===2)){for(const c of live)etVisit(c,S,out);return}}
- if(t.st===2)out.push(t);else if(t.st===0)ET.need.push(t)}
-function etDispose(t){if(t.mesh){ET.g.remove(t.mesh);t.mesh.geometry.dispose();t.mesh.material.dispose()}if(t.tex)t.tex.dispose()}
-function etEvict(){let n=0;for(const t of ET.map.values())if(t.st===2)n++;if(n<=ET.MAXLOAD)return;const arr=[];for(const t of ET.map.values())if(t.st===2&&t.used<ET.fr-60&&!ET.shown.has(t))arr.push(t);arr.sort((a,b)=>a.used-b.used);for(const t of arr){if(n<=ET.MAXLOAD*.85)break;etDispose(t);ET.map.delete(t.key);n--}}
-{const TH=Math.PI/2-85.0511*D2R;for(const s of[0,1]){const col=s?0xeef3f8:0xcfd9e3,m=new THREE.MeshStandardMaterial({color:col,roughness:1,emissive:col,emissiveIntensity:0}),c=new THREE.Mesh(new THREE.SphereGeometry(1,48,4,0,TAU,s?Math.PI-TH:0,TH),m);ET.g.add(c);ET.caps.push([m,col])}}
-function etUpdate(alt){ET.fr++;const L=sm((.35-alt)/.3);ET.L=L;
- if(ET.dirty||ET.fr%5===0){ET.dirty=false;ET.base.updateWorldMatrix(true,false);camera.updateMatrixWorld();_m4.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_m4);
-  const cl=ET.base.worldToLocal(_cd.copy(camera.position)).clone(),D=cl.length(),S={cl,dir:cl.clone().normalize(),D,h:Math.max(D-1,1e-9),hor:Math.acos(1/Math.max(D,1.0000001)),K:innerHeight/(2*Math.tan(camera.fov*Math.PI/360)),mw:ET.base.matrixWorld};
-  ET.need.length=0;const out=[];etVisit(etTile(0,0,0),S,out);const now=new Set();let zm=0;
-  for(const t of out){if(!t.mesh)etBuild(t);t.mesh.visible=true;etLight(t.mesh.material,1);now.add(t);if(t.z>zm)zm=t.z}
-  for(const t of ET.shown)if(!now.has(t)&&t.mesh)t.mesh.visible=false;ET.shown=now;ET.zmax=zm;ET.any=now.size>0;
-  if(ET.need.length){ET.need.sort((a,b)=>a.z-b.z||cl.distanceToSquared(a.c)-cl.distanceToSquared(b.c));for(const t of ET.need){if(ET.act>=8)break;if(t.st===0)etLoad(t)}}
-  etEvict()}
- for(const t of ET.shown)etLight(t.mesh.material,1);
- for(const[m,col]of ET.caps){m.color.setHex(col).multiplyScalar(1-.9*L);m.emissive.setHex(col);m.emissiveIntensity=.85*L}}
+ if(t.z<B.c.maxZ&&px>250){const live=[];for(const c of etKids(B,t)){if(etCulled(c,S))continue;live.push(c);if(c.st===0)B.need.push(c)}
+  if(live.some(c=>c.st===3)&&S.dir.dot(t.c)>Math.cos(Math.min(t.ang,1.5))){S.nd=true;S.ndH=Math.max(S.ndH||0,t.b*1.41*S.K/330)}
+  if(px>330&&live.length&&live.every(c=>c.st===2)){for(const c of live)etVisit(B,c,S,out);return}}
+ if(t.st===2)out.push(t);else if(t.st===0)B.need.push(t)}
+function etDispose(B,t){if(t.mesh){B.g.remove(t.mesh);t.mesh.geometry.dispose();t.mesh.material.dispose()}if(t.tex)t.tex.dispose()}
+function etEvict(B){let n=0;for(const t of B.map.values())if(t.st===2)n++;if(n<=320)return;const arr=[];for(const t of B.map.values())if(t.st===2&&t.used<B.fr-60&&!B.shown.has(t))arr.push(t);arr.sort((a,b)=>a.used-b.used);for(const t of arr){if(n<=270)break;etDispose(B,t);B.map.delete(t.key);n--}}
+function etUpdate(B,alt){B.fr++;const L=sm((.35-alt)/.3);B.L=L;
+ if(B.dirty||B.fr%5===0){B.dirty=false;B.g.updateWorldMatrix(true,false);camera.updateMatrixWorld();_m4.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_m4);
+  const cl=B.mesh.worldToLocal(_cd.copy(camera.position)).divideScalar(B.R).clone(),D=cl.length(),S={R:B.R,cl,dir:cl.clone().normalize(),D,h:Math.max(D-1,1e-9),hor:Math.acos(1/Math.max(D,1.0000001)),K:innerHeight/(2*Math.tan(camera.fov*Math.PI/360)),mw:B.g.matrixWorld};
+  B.need.length=0;const out=[];for(const r of B.roots())etVisit(B,r,S,out);B.limitH=S.nd?Math.max(B.hmin,S.ndH*.6):0;const now=new Set();let zm=0;
+  for(const t of out){if(!t.mesh)etBuild(B,t);t.mesh.visible=true;now.add(t);if(t.z>zm)zm=t.z}
+  for(const t of B.shown)if(!now.has(t)&&t.mesh)t.mesh.visible=false;B.shown=now;B.zmax=zm;B.any=now.size>0;
+  if(B.need.length){B.need.sort((a,b)=>a.z-b.z||cl.distanceToSquared(a.c)-cl.distanceToSquared(b.c));for(const t of B.need){if(B.act>=8)break;if(t.st===0)etLoad(B,t)}}
+  etEvict(B)}
+ for(const t of B.shown)etLight(B,t.mesh.material,1);
+ for(const[m,col]of B.caps){m.color.setHex(col).multiplyScalar(1-.9*L);m.emissive.setHex(col);m.emissiveIntensity=.85*L}}
 
 /* ---- zoom like a map: scroll zooms toward the cursor, drag pans, smooth easing ---- */
-const ZM={goal:null,anch:null,nx:0,ny:0},E_HMIN=4e-5;
+const ZM={goal:null,anch:null,nx:0,ny:0};
 function ctlFlush(){const d=controls.enableDamping,a=controls.autoRotate;controls.enableDamping=false;controls.autoRotate=false;controls.update();controls.enableDamping=d;controls.autoRotate=a}
-function pickEarth(nx,ny){const C=wp(byId.earth),o=camera.position,d=new THREE.Vector3(nx,ny,.5).unproject(camera).sub(o).normalize(),oc=o.clone().sub(C),b=oc.dot(d),c=oc.lengthSq()-1,disc=b*b-c;if(disc<0)return null;const tt=-b-Math.sqrt(disc);if(tt<0)return null;return ET.base.worldToLocal(o.clone().addScaledVector(d,tt)).normalize()}
-cv.addEventListener('wheel',e=>{if(sky||focus!==byId.earth||!(earthAlt<1.4)||tw)return;e.preventDefault();
- const C=wp(byId.earth),h=camera.position.distanceTo(C)-1,f=Math.exp(e.deltaY*(e.deltaMode===1?.05:.0022));PTW=null;if(ZM.goal==null)ctlFlush();
- ZM.goal=clamp((ZM.goal==null?h:ZM.goal)*f,E_HMIN,1.45);ZM.nx=e.clientX/innerWidth*2-1;ZM.ny=-(e.clientY/innerHeight*2-1);
- camera.updateMatrixWorld();ET.base.updateWorldMatrix(true,false);ZM.anch=pickEarth(ZM.nx,ZM.ny)},{passive:false});
-cv.addEventListener('pointerdown',()=>{PTW=null;ZM.goal=null;ZM.anch=null});
-function earthZoomStep(dt){if(sky||focus!==byId.earth){PTW=null;ZM.goal=null;return}
- const C=wp(byId.earth);ET.base.updateWorldMatrix(true,false);
- if(PTW){PTW.t+=dt/PTW.dur;const e=sm(PTW.t),vw=PTW.v.clone().applyQuaternion(ET.base.getWorldQuaternion(_q)),qq=new THREE.Quaternion().setFromUnitVectors(PTW.d0,vw),Q=new THREE.Quaternion().slerp(qq,e),dir=PTW.d0.clone().applyQuaternion(Q),h=Math.exp(Math.log(PTW.h0)*(1-e)+Math.log(PTW.h1)*e);
-  camera.position.copy(C).addScaledVector(dir,1+h);camera.lookAt(C);camera.updateMatrixWorld();if(PTW.t>=1)PTW=null;return}
+function pickBody(B,nx,ny){B.mesh.updateWorldMatrix(true,false);const C=B.mesh.getWorldPosition(new THREE.Vector3()),o=camera.position,d=new THREE.Vector3(nx,ny,.5).unproject(camera).sub(o).normalize(),oc=o.clone().sub(C),b=oc.dot(d),c=oc.lengthSq()-B.R*B.R,disc=b*b-c;if(disc<0)return null;const tt=-b-Math.sqrt(disc);if(tt<0)return null;return B.mesh.worldToLocal(o.clone().addScaledVector(d,tt)).divideScalar(B.R).normalize()}
+cv.addEventListener('wheel',e=>{const B=CB;if(!B||sky||!(bodyAlt<1.4)||tw)return;e.preventDefault();
+ const C=B.mesh.getWorldPosition(new THREE.Vector3()),h=camera.position.distanceTo(C)/B.R-1,f=Math.exp(e.deltaY*(e.deltaMode===1?.05:.0022));PTW=null;if(ZM.goal==null)ctlFlush();
+ ZM.goal=clamp((ZM.goal==null?h:ZM.goal)*f,Math.max(B.hmin,B.limitH||0),1.45);ZM.nx=e.clientX/innerWidth*2-1;ZM.ny=-(e.clientY/innerHeight*2-1);
+ camera.updateMatrixWorld();ZM.anch=pickBody(B,ZM.nx,ZM.ny)},{passive:false});
+cv.addEventListener('pointerdown',e=>{PTW=null;ZM.goal=null;ZM.anch=null;SV.d={x:e.clientX,y:e.clientY}});
+function bodyZoomStep(dt){const B=CB;if(!B||sky){PTW=null;ZM.goal=null;return}
+ const C=B.mesh.getWorldPosition(new THREE.Vector3());B.mesh.updateWorldMatrix(true,false);
+ if(PTW){if(PTW.B!==B){PTW=null;return}PTW.t+=dt/PTW.dur;const e=sm(PTW.t),vw=PTW.v.clone().applyQuaternion(B.mesh.getWorldQuaternion(_q)),qq=new THREE.Quaternion().setFromUnitVectors(PTW.d0,vw),Q=new THREE.Quaternion().slerp(qq,e),dir=PTW.d0.clone().applyQuaternion(Q),h=Math.exp(Math.log(PTW.h0)*(1-e)+Math.log(PTW.h1)*e);
+  camera.position.copy(C).addScaledVector(dir,B.R*(1+h));camera.lookAt(C);camera.updateMatrixWorld();if(PTW.t>=1)PTW=null;return}
  if(ZM.goal==null)return;
- const cur=camera.position.distanceTo(C)-1;let nh=cur+(ZM.goal-cur)*(1-Math.exp(-dt*10));if(Math.abs(ZM.goal-nh)<ZM.goal*.003)nh=ZM.goal;
- camera.position.sub(C).setLength(1+nh).add(C);camera.lookAt(C);camera.updateMatrixWorld();
- if(ZM.anch)for(let i=0;i<3;i++){const p2=pickEarth(ZM.nx,ZM.ny);if(!p2)break;const aw=ET.base.localToWorld(ZM.anch.clone()).sub(C).normalize(),w2=ET.base.localToWorld(p2).sub(C).normalize();
+ {const fl=Math.max(B.hmin,B.limitH||0);if(ZM.goal<fl)ZM.goal=fl}
+ const cur=camera.position.distanceTo(C)/B.R-1;let nh=cur+(ZM.goal-cur)*(1-Math.exp(-dt*10));if(Math.abs(ZM.goal-nh)<ZM.goal*.003)nh=ZM.goal;
+ camera.position.sub(C).setLength(B.R*(1+nh)).add(C);camera.lookAt(C);camera.updateMatrixWorld();
+ if(ZM.anch)for(let i=0;i<3;i++){const p2=pickBody(B,ZM.nx,ZM.ny);if(!p2)break;const aw=B.mesh.localToWorld(ZM.anch.clone().multiplyScalar(B.R)).sub(C).normalize(),w2=B.mesh.localToWorld(p2.multiplyScalar(B.R)).sub(C).normalize();
   camera.position.sub(C).applyQuaternion(_q.setFromUnitVectors(w2,aw)).add(C);camera.lookAt(C);camera.updateMatrixWorld()}
  if(nh===ZM.goal){ZM.goal=null;ZM.anch=null}}
-const PLACES=[['Dhaka',23.8103,90.4125],['Thakurgaon',26.0337,88.4617],['Chittagong',22.3569,91.7832],['Cox\u2019s Bazar',21.4272,92.0058],['Sylhet',24.8949,91.8687],['Mecca',21.4225,39.8262],['London',51.5074,-.1278],['Paris',48.8566,2.3522],['New York',40.7128,-74.006],['Los Angeles',34.0522,-118.2437],['Tokyo',35.6762,139.6503],['Beijing',39.9042,116.4074],['Mumbai',19.076,72.8777],['Dubai',25.2048,55.2708],['Cairo',30.0444,31.2357],['Istanbul',41.0082,28.9784],['Moscow',55.7558,37.6173],['Sydney',-33.8688,151.2093],['Rio de Janeiro',-22.9068,-43.1729],['Cape Town',-33.9249,18.4241],['Singapore',1.3521,103.8198],['Mount Everest',27.9881,86.925]];
-function goPlace(p){const start=()=>{tw=null;ctlFlush();const C=wp(byId.earth),la=p[1]*D2R,lo=p[2]*D2R;PTW={t:0,dur:3.4,d0:camera.position.clone().sub(C).normalize(),h0:Math.max(camera.position.distanceTo(C)-1,.03),h1:.0016,v:new THREE.Vector3(Math.cos(la)*Math.cos(lo),Math.sin(la),-Math.cos(la)*Math.sin(lo))};ZM.goal=null;ZM.anch=null};
- if(focus!==byId.earth||earthAlt>6){visit(byId.earth);setTimeout(start,2900)}else start()}
-let _lastAlt=99;
-function earthFrame(dt,dist){const onE=focus===byId.earth;earthAlt=onE?dist-1:99;if(earthAlt<.6&&_lastAlt>=.6)ctlFlush();_lastAlt=earthAlt;
- {const kT=onE?sm((1.4-earthAlt)/.9):0;earthK=kT>=.999?1:earthK+(kT-earthK)*Math.min(1,dt*4)}
- if(onE){controls.minDistance=1.00003;controls.enableZoom=earthAlt>=1.4;controls.rotateSpeed=clamp(.2*earthAlt,2e-6,1)}else{controls.enableZoom=true;controls.rotateSpeed=1}
- const D=camera.position.length();controls.zoomSpeed=D>3000?clamp(1.3+Math.log10(D/3000)*1.5,1.3,4.5):1.3;
+const PLACES=[['Dhaka',23.8103,90.4125,'earth'],['Thakurgaon',26.0337,88.4617,'earth'],['Chittagong',22.3569,91.7832,'earth'],['Cox\u2019s Bazar',21.4272,92.0058,'earth'],['Sylhet',24.8949,91.8687,'earth'],['Mecca',21.4225,39.8262,'earth'],['London',51.5074,-.1278,'earth'],['Paris',48.8566,2.3522,'earth'],['New York',40.7128,-74.006,'earth'],['Los Angeles',34.0522,-118.2437,'earth'],['Tokyo',35.6762,139.6503,'earth'],['Beijing',39.9042,116.4074,'earth'],['Mumbai',19.076,72.8777,'earth'],['Dubai',25.2048,55.2708,'earth'],['Cairo',30.0444,31.2357,'earth'],['Istanbul',41.0082,28.9784,'earth'],['Moscow',55.7558,37.6173,'earth'],['Sydney',-33.8688,151.2093,'earth'],['Rio de Janeiro',-22.9068,-43.1729,'earth'],['Cape Town',-33.9249,18.4241,'earth'],['Singapore',1.3521,103.8198,'earth'],['Mount Everest',27.9881,86.925,'earth'],
+ ['Apollo 11 landing site',.6875,23.4333,'moon'],['Apollo 12 landing site',-3.0128,-23.4217,'moon'],['Apollo 14 landing site',-3.6453,-17.4775,'moon'],['Apollo 15 landing site',26.1322,3.6339,'moon'],['Apollo 16 landing site',-8.9734,15.5011,'moon'],['Apollo 17 landing site',20.1908,30.7717,'moon'],['Tycho crater',-43.31,-11.36,'moon'],['Copernicus crater',9.62,-20.08,'moon'],['Tsiolkovskiy crater',-20.4,129.1,'moon'],
+ ['Olympus Mons',18.65,-133.8,'mars'],['Valles Marineris',-13.9,-59,'mars'],['Gale crater (Curiosity)',-5.4,137.8,'mars'],['Jezero crater (Perseverance)',18.44,77.45,'mars'],['Hellas Planitia',-42.4,70.5,'mars'],['Viking 1 landing site',22.27,-47.95,'mars']];
+function goPlace(p){const B=BODIES[p[3]||'earth'],it=byId[B.c.item];
+ const start=()=>{if(focus!==it)return;tw=null;ctlFlush();const C=B.mesh.getWorldPosition(new THREE.Vector3()),la=p[1]*D2R,lo=p[2]*D2R;
+  PTW={B,t:0,dur:3.4,d0:camera.position.clone().sub(C).normalize(),h0:Math.max(camera.position.distanceTo(C)/B.R-1,.03),h1:B.id==='earth'?.0016:B.hmin*4,v:new THREE.Vector3(Math.cos(la)*Math.cos(lo),Math.sin(la),-Math.cos(la)*Math.sin(lo))};ZM.goal=null;ZM.anch=null};
+ if(CB!==B||bodyAlt>6){visit(it);setTimeout(start,2900)}else start()}
+function bodyFrame(dt,dist){CB=(!sky&&focus&&BODIES[focus.id])||null;const B=CB;bodyAlt=B?dist/B.R-1:99;bodyName=B?focus.name:'';
+ if(bodyAlt<.6&&_lastAlt>=.6)ctlFlush();_lastAlt=bodyAlt;
+ const kT=B?sm((1.4-bodyAlt)/.9):0;let mk=0;
+ for(const id in BODIES){const t=B&&B.id===id?kT:0,v=bodyKs[id]||0;bodyKs[id]=t>=.999?1:v+(t-v)*Math.min(1,dt*4);if(bodyKs[id]<.001)bodyKs[id]=0;mk=Math.max(mk,bodyKs[id])}bodyK=mk;
+ if(B){controls.minDistance=B.R*(1+3e-5);controls.enableZoom=bodyAlt>=1.4;controls.rotateSpeed=clamp(.2*bodyAlt,2e-6,1)}else{controls.enableZoom=true;controls.rotateSpeed=1}
+ const D=camera.position.length();controls.zoomSpeed=dist>3000?clamp(1.3+Math.log10(dist/3000)*1.5,1.3,4.5):1.3;
  let near=.05,far=Math.max(80000,D*40);
- if(onE&&earthAlt<1.4){near=clamp(earthAlt*.15,1e-5,.05);if(earthAlt<.1)far=1500}else if(D>2e4)near=clamp(D*3e-6,.05,1e8);
+ if(B&&bodyAlt<1.4){near=clamp(bodyAlt*B.R*.15,1e-5*B.R,.05);if(bodyAlt<.1)far=1500}else if(D>2e4)near=clamp(D*3e-6,.05,1e8);
  if(Math.abs(near-camera.near)>camera.near*.02||Math.abs(far-camera.far)>camera.far*.05){camera.near=near;camera.far=far;camera.updateProjectionMatrix()}
- $('labels').style.opacity=clamp((earthAlt-.2)/.4,0,1);if(onE&&earthAlt<.3&&sel===byId.earth&&!$('info').hidden)select(null);
- const PE=planets.earth;if(PE.clouds){const o=clamp((earthAlt-.02)/.35,0,1);PE.clouds.material.opacity=o;PE.clouds.visible=o>.01}
- etUpdate(Math.min(earthAlt,50));
- if(onE&&earthAlt<1.4){const v=ET.base.worldToLocal(_cd.copy(camera.position)).normalize(),la=Math.asin(clamp(v.y,-1,1))*57.29578,lo=Math.atan2(-v.z,v.x)*57.29578,km=earthAlt*6371;
-  earthHud='Earth \u00b7 '+Math.abs(la).toFixed(3)+'\u00b0 '+(la<0?'S':'N')+', '+Math.abs(lo).toFixed(3)+'\u00b0 '+(lo<0?'W':'E')+' \u00b7 altitude '+(km>=10?Math.round(km).toLocaleString('en-US')+' km':km>=1?km.toFixed(1)+' km':Math.round(km*1000)+' m')+(ET.any?' \u00b7 map zoom '+ET.zmax:'')}else earthHud='';
- $('attr').style.opacity=(ET.any&&onE&&earthAlt<3)?.85:0;
+ $('labels').style.opacity=clamp((bodyAlt-.2)/.4,0,1);if(B&&bodyAlt<.3&&sel===focus&&!$('info').hidden)select(null);
+ const PE=planets.earth;if(PE.clouds){const o=B&&B.id==='earth'?clamp((bodyAlt-.02)/.35,0,1):1;PE.clouds.material.opacity=o;PE.clouds.visible=o>.01}
+ for(const id in BODIES){const b=BODIES[id];b.mesh.getWorldPosition(_cv);const d=camera.position.distanceTo(_cv);if(b===B||d<80*b.R)etUpdate(b,b===B?bodyAlt:Math.max(d/b.R-1,.5))}
+ if(B&&bodyAlt<1.4){const v=B.mesh.worldToLocal(_cd.copy(camera.position)).normalize(),la=Math.asin(clamp(v.y,-1,1))*57.29578,lo=Math.atan2(-v.z,v.x)*57.29578,km=bodyAlt*B.c.Rm/1000;
+  bodyHud=focus.name+' \u00b7 '+Math.abs(la).toFixed(3)+'\u00b0 '+(la<0?'S':'N')+', '+Math.abs(lo).toFixed(3)+'\u00b0 '+(lo<0?'W':'E')+' \u00b7 altitude '+(km>=10?Math.round(km).toLocaleString('en-US')+' km':km>=1?km.toFixed(1)+' km':Math.round(km*1000)+' m')+(B.any?' \u00b7 map zoom '+B.zmax:'')+(B.limitH&&bodyAlt<=B.limitH*1.2?' \u00b7 max detail available here':'')}else bodyHud='';
+ const at=B?B.c.credit:'';if(at&&at!==_attrTxt){_attrTxt=at;$('attr').textContent=at}
+ $('attr').style.opacity=(B&&B.any&&bodyAlt<3)?.85:0;
+ const svOK=!!B&&B.id==='earth'&&bodyAlt<.003;$('sv').hidden=!svOK;if(!svOK&&SV.pick)svPick(false);
  updUniverse(D)}
 
+/* ===================== street view (Earth only): Mapillary photos ===================== */
+const SV={pick:false,d:null,stop:null,tok:(()=>{try{return localStorage.getItem('mly-token')||''}catch(e){return''}})()};
+const svLink=(la,lo)=>'https://www.mapillary.com/app/?lat='+la.toFixed(6)+'&lng='+lo.toFixed(6)+'&z=18';
+function svAsk(){const t=prompt('Paste your free Mapillary access token (it starts with MLY|). You can create one at mapillary.com/developer');if(t&&t.trim()){SV.tok=t.trim();try{localStorage.setItem('mly-token',SV.tok)}catch(e){}return true}return false}
+function svPick(on){SV.pick=on;$('sv').classList.toggle('on',on);cv.style.cursor=on?'crosshair':'';const h=$('hint');if(on){h.dataset.t=h.textContent;h.textContent='Click the map where you want street view';h.style.opacity=1}else if(h.dataset.t){h.textContent=h.dataset.t;h.style.opacity=0}}
+function svClose(){$('svp').hidden=true;if(SV.stop){SV.stop();SV.stop=null}$('svv').innerHTML=''}
+function svMsg(html){if(SV.stop){SV.stop();SV.stop=null}$('svv').innerHTML='<div class="svm">'+html+'</div>'}
+function svPano(url,fallback){const v=$('svv');v.innerHTML='';const w=v.clientWidth||800,h=v.clientHeight||400,rn=new THREE.WebGLRenderer({antialias:true});rn.setPixelRatio(Math.min(devicePixelRatio,2));rn.setSize(w,h);v.appendChild(rn.domElement);
+ const sc=new THREE.Scene(),cm=new THREE.PerspectiveCamera(75,w/h,.1,100);let yaw=0,pit=0,dr=null,on=true;
+ const ld=new THREE.TextureLoader();ld.setCrossOrigin('anonymous');
+ const tx=ld.load(url,()=>{},undefined,()=>{on=false;rn.dispose();fallback()});tx.encoding=THREE.sRGBEncoding;
+ const m=new THREE.Mesh(new THREE.SphereGeometry(10,64,40),new THREE.MeshBasicMaterial({map:tx,side:THREE.BackSide}));m.scale.x=-1;sc.add(m);
+ const c=rn.domElement;c.style.cursor='grab';
+ c.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,yaw,pit};c.setPointerCapture(e.pointerId)};c.onpointerup=()=>{dr=null};
+ c.onpointermove=e=>{if(!dr)return;yaw=dr.yaw-(e.clientX-dr.x)*.004*cm.fov/75;pit=clamp(dr.pit+(e.clientY-dr.y)*.004*cm.fov/75,-1.4,1.4)};
+ c.onwheel=e=>{e.preventDefault();cm.fov=clamp(cm.fov+e.deltaY*.04,30,100);cm.updateProjectionMatrix()};
+ (function loop(){if(!on)return;cm.rotation.set(pit,yaw,0,'YXZ');rn.render(sc,cm);requestAnimationFrame(loop)})();
+ SV.stop=()=>{on=false;rn.dispose();tx.dispose()}}
+async function svShow(la,lo){const p=$('svp');p.hidden=false;$('svt').textContent='Street view near '+la.toFixed(5)+'\u00b0, '+lo.toFixed(5)+'\u00b0';$('svo').href=svLink(la,lo);
+ if(!SV.tok){svMsg('Street photos come from <b>Mapillary</b> (free, crowd-sourced).<br>Add a free access token to see them inside this page, or open Mapillary in a new tab.<br><button id="svk">Add my token</button>');$('svk').onclick=()=>{if(svAsk())svShow(la,lo)};return}
+ svMsg('Looking for street photos\u2026');
+ try{const d=.0006,bb=[lo-d,la-d,lo+d,la+d].map(x=>x.toFixed(6)).join(','),
+   r=await fetch('https://graph.mapillary.com/images?access_token='+encodeURIComponent(SV.tok)+'&fields=id,computed_geometry,is_pano,thumb_2048_url&bbox='+bb+'&limit=60');
+  if(r.status===401||r.status===403||r.status===400){svMsg('Mapillary did not accept the token ('+r.status+').<br><button id="svk">Enter a different token</button>');$('svk').onclick=()=>{if(svAsk())svShow(la,lo)};return}
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json(),A=(j.data||[]).filter(i=>i.computed_geometry&&i.thumb_2048_url);
+  if(!A.length){svMsg('No Mapillary photos within about 70 m of that spot.<br>Try clicking directly on a road, or open Mapillary to look around.');return}
+  const dist=i=>{const c=i.computed_geometry.coordinates;return Math.hypot((c[0]-lo)*Math.cos(la*D2R),c[1]-la)};A.sort((a,b)=>dist(a)-dist(b));
+  const best=A.find(i=>i.is_pano)&&dist(A.find(i=>i.is_pano))<dist(A[0])*3?A.find(i=>i.is_pano):A[0];
+  const flat=()=>{if(SV.stop){SV.stop();SV.stop=null}$('svv').innerHTML='<div class="svf"><img alt="Street photo" src="'+best.thumb_2048_url+'"></div>'};
+  if(best.is_pano)svPano(best.thumb_2048_url,flat);else flat()}
+ catch(e){svMsg('Could not load Mapillary ('+String(e.message||e).replace(/</g,'&lt;')+').<br>Check your internet connection or token, or open Mapillary in a new tab.')}}
+$('sv').onclick=()=>svPick(!SV.pick);$('svx').onclick=svClose;
+addEventListener('pointerup',e=>{if(!SV.pick||e.target!==cv||!SV.d||Math.hypot(e.clientX-SV.d.x,e.clientY-SV.d.y)>=6)return;const B=CB;if(!B||B.id!=='earth'||sky)return;
+ camera.updateMatrixWorld();const p=pickBody(B,e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));if(!p)return;svPick(false);svShow(Math.asin(clamp(p.y,-1,1))*57.29578,Math.atan2(-p.z,p.x)*57.29578)});
+
+
+/* ===================== wheel over panels, keyboard, hide/show details ===================== */
+addEventListener('wheel',e=>{const t=e.target;if(!t||t===cv||!t.closest||!t.closest('#hud,#bar,#dock,#sv,#attr,#hint,#labels,#detb,#tour'))return;
+ cv.dispatchEvent(new WheelEvent('wheel',{deltaX:e.deltaX,deltaY:e.deltaY,deltaMode:e.deltaMode,clientX:e.clientX,clientY:e.clientY,cancelable:true,bubbles:true}))},{passive:true});
+function toggleUI(force){const on=force!==undefined?force:!document.body.classList.contains('hideui');document.body.classList.toggle('hideui',on);$('detb').textContent=on?'\u25e8 Show details':'\u25e7 Hide details'}
+$('detb').onclick=()=>{toggleUI();$('detb').blur()};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const t=e.target;
+ if(t&&(t.tagName==='SELECT'||t.tagName==='TEXTAREA'||t.isContentEditable||(t.tagName==='INPUT'&&!/^(checkbox|range|button)$/.test(t.type))))return;
+ const k=e.key.toLowerCase();
+ if(k==='h'||k==='f'){e.preventDefault();toggleUI()}
+ else if(k==='+'||k==='='||k==='-'||k==='_'){e.preventDefault();cv.dispatchEvent(new WheelEvent('wheel',{deltaY:(k==='+'||k==='=')?-120:120,clientX:innerWidth/2,clientY:innerHeight/2,cancelable:true,bubbles:true}))}});
 /* ===================== endless universe ===================== */
 const CFM=[];{const skip=new Set();skyObjs.traverse(o=>skip.add(o));celestial.traverse(o=>{const m=o.material;if(m&&!skip.has(o)&&!m.isShaderMaterial&&m.opacity!==undefined&&!CFM.some(e=>e[0]===m))CFM.push([m,m.opacity])})}
 const UK=16,UC0=12000,URR=2,UPER=14,UN=2*URR+1,LV=[];
@@ -563,10 +638,10 @@ function uFill(L,cx,cy,cz){const C=L.C;let n=0;L.pts.position.set((cx-URR)*C,(cy
   for(let q=0;q<UPER;q++){let x,y,z,ax,ay,az;
    if(r()<.62){const rr=C*.1*Math.sqrt(r()),th=r()*TAU,ph=Math.acos(2*r()-1);x=kx+rr*Math.sin(ph)*Math.cos(th);y=ky+rr*Math.cos(ph)*.5;z=kz+rr*Math.sin(ph)*Math.sin(th);ax=kx;ay=ky;az=kz}
    else{x=bx+C*r();y=by+C*r();z=bz+C*r();ax=bx+C*.5;ay=by+C*.5;az=bz+C*.5}
-   const rad=Math.hypot(x-ax,z-az)+C*.01,w=sg*clamp(.04*Math.pow(C*.05/rad,1.5),0,.12),tp=r(),arms=tp<.3?0:tp<.75?2:tp<.92?3:4,sz=C*(.014+.03*r()*r());
-   if(arms)_gc.setHSL(r()<.6?.55+r()*.07:.08+r()*.05,.35+r()*.4,.62+r()*.16);else _gc.setHSL(.07+r()*.04,.4+r()*.3,.55+r()*.15);
+   const rad=Math.hypot(x-ax,z-az)+C*.01,w=sg*clamp(.04*Math.pow(C*.05/rad,1.5),0,.12),tp=r(),arms=tp<.05?5:tp<.3?0:tp<.75?2:tp<.92?3:4,sz=C*(.014+.03*r()*r())*(arms===5?.45:1);
+   if(arms===5)_gc.setHSL(.06+r()*.05,.8,.72);else if(arms)_gc.setHSL(r()<.6?.55+r()*.07:.08+r()*.05,.35+r()*.4,.62+r()*.16);else _gc.setHSL(.07+r()*.04,.4+r()*.3,.55+r()*.15);
    L.pos.set([x,y,z],n*3);L.aC.set([ax,ay,az],n*3);L.aCol.set([_gc.r,_gc.g,_gc.b],n*3);
-   L.aA.set([sz,.15+.85*r(),r()*TAU,arms],n*4);L.aB.set([(.15+.5*r())*(r()<.5?-1:1),w,.55+.5*r(),r()],n*4);n++}}
+   L.aA.set([sz,.15+.85*r(),r()*TAU,arms],n*4);L.aB.set([(.15+.5*r())*(r()<.5?-1:1),w,arms===5?1.25:.55+.5*r(),r()],n*4);n++}}
  const a=L.pts.geometry.attributes;a.position.needsUpdate=a.aC.needsUpdate=a.aCol.needsUpdate=a.aA.needsUpdate=a.aB.needsUpdate=true}
 function updUniverse(D){const cp=camera.position;USC.value=innerHeight/(2*Math.tan(camera.fov*Math.PI/360));UTU.value=UT;UCAM.value.copy(cp);
  for(const L of LV){const x=D/L.C,w=sm((x-.12)/.33)*(1-sm((x-4)/12));if(w<.003){L.pts.visible=false;continue}
