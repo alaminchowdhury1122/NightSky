@@ -1,7 +1,3 @@
-<!-- MLY token for street view -->
-<!-- MLY|29735333732729121|47dee272f11dcffcc799d2db2b086dc8 -->
-
-
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -67,7 +63,7 @@ dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-
 #skyc:not([hidden]){display:flex}select,input[type=datetime-local],#eq{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font:inherit}
 #exo{left:12px;top:calc(66px + env(safe-area-inset-top,0px));bottom:70px;width:min(310px,calc(100vw - 24px));padding:8px;overflow:auto;z-index:3}#exo input{width:100%;box-sizing:border-box;padding:7px 9px}
 
-#attr{position:fixed;left:12px;bottom:calc(6px + env(safe-area-inset-bottom,0px));font-size:10px;color:var(--hint);opacity:0;transition:opacity .5s;pointer-events:none;z-index:2;max-width:60vw}#sv{left:12px;bottom:34px;padding:8px 14px;z-index:4;cursor:pointer;border-radius:99px;color:var(--ink)}#sv[hidden],#svp[hidden]{display:none}#sv.on{border-color:var(--acc);color:var(--acc)}#svp{inset:64px 10% 72px 10%;z-index:6;display:flex;flex-direction:column;overflow:hidden}#detb{position:fixed;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;padding:6px 12px;font-size:12px;border-radius:99px;background:var(--glass);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(10px);opacity:.92}#detb:hover{opacity:1} body.hideui .p,body.hideui #labels,body.hideui #hint{visibility:hidden!important}body.hideui #detb{opacity:.4;background:transparent;border-color:transparent}body.hideui #detb:hover{opacity:1;background:var(--glass);border-color:var(--line)}#svh{display:flex;gap:14px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}#svh b{flex:1;font-weight:600;font-size:13px}#svh a{color:var(--acc);font-size:12px;text-decoration:none}#svv{flex:1;position:relative;min-height:0;background:#000;display:flex}#svv canvas{position:static!important;inset:auto!important;width:100%;height:100%;display:block;touch-action:none}.svm{margin:auto;padding:24px;text-align:center;color:#dfe6f7;max-width:520px;line-height:1.6}.svm button{margin-top:10px;background:var(--hov);border:1px solid var(--line);color:inherit}.svf{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto}.svf img{max-width:100%;max-height:100%}</style></head><body>
+#attr{position:fixed;left:12px;bottom:calc(6px + env(safe-area-inset-bottom,0px));font-size:10px;color:var(--hint);opacity:0;transition:opacity .5s;pointer-events:none;z-index:2;max-width:60vw}#sv{left:12px;bottom:34px;padding:8px 14px;z-index:4;cursor:pointer;border-radius:99px;color:var(--ink)}#sv[hidden],#svp[hidden]{display:none}#sv.on{border-color:var(--acc);color:var(--acc)}#svp{inset:64px 10% 72px 10%;z-index:6;display:flex;flex-direction:column;overflow:hidden}#detb{position:fixed;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;padding:6px 12px;font-size:12px;border-radius:99px;background:var(--glass);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(10px);opacity:.92}#detb:hover{opacity:1} body.hideui .p,body.hideui #labels,body.hideui #hint{visibility:hidden!important}body.hideui #detb{opacity:.4;background:transparent;border-color:transparent}body.hideui #detb:hover{opacity:1;background:var(--glass);border-color:var(--line)}#svh{display:flex;gap:14px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}#svh b{flex:1;font-weight:600;font-size:13px}#svh a{color:var(--acc);font-size:12px;text-decoration:none}#svh button{padding:4px 10px;font-size:12px;border:1px solid var(--line)}#svh button:disabled{opacity:.35;cursor:default;transform:none}#svv{flex:1;position:relative;min-height:0;background:#000;display:flex}#svv canvas{position:static!important;inset:auto!important;width:100%;height:100%;display:block;touch-action:none}.svm{margin:auto;padding:24px;text-align:center;color:#dfe6f7;max-width:520px;line-height:1.6}.svm button{margin-top:10px;background:var(--hov);border:1px solid var(--line);color:inherit}.svf{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto}.svf img{max-width:100%;max-height:100%}#ver{position:fixed;right:14px;bottom:calc(38px + env(safe-area-inset-bottom,0px));font-size:10px;color:var(--hint);opacity:.55;pointer-events:none;z-index:2}body.hideui #ver{visibility:hidden}</style></head><body>
 <div id="labels"></div>
 <div id="hud" class="p"><div id="st"></div><div id="rd"></div></div>
 <div id="bar" class="p"><input id="gq" placeholder="Search…" autocomplete="off" aria-label="Search"><button id="bn">Explore</button><button id="bd">Discoveries</button><button id="be">Exoplanets</button><button id="bt">Tour</button><button id="bs">Land on Earth</button></div>
@@ -80,7 +76,7 @@ dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-
 <div id="hint">Scroll to zoom · drag to orbit · click anything to fly there</div>
 <div id="skyc" class="p" hidden><select id="loc" title="Where you stand"><option value="23.8103,90.4125,Dhaka">Dhaka</option><option value="51.5074,-0.1278,London">London</option><option value="40.7128,-74.006,New York">New York</option><option value="-33.8688,151.2093,Sydney">Sydney</option><option value="0,0,Equator">Equator</option></select><input id="dt" type="datetime-local" title="Your device’s local time"><button id="now">Now</button><select id="tsp"><option value="0">Paused</option><option value="1">Real time</option><option value="600" selected>10 min / sec</option><option value="3600">1 hour / sec</option><option value="86400">1 day / sec</option></select><label><input id="ch" type="checkbox" checked> Planet hosts</label></div>
 <section id="exo" class="p" hidden><input id="eq" placeholder="Search planet or star…"><div id="en" style="color:var(--mut);font-size:12px;margin:6px 2px"></div><div id="lg"><span><i style="background:#6fb3ff"></i>Earth-sized</span><span><i style="background:#7fd6a8"></i>Super-Earth</span><span><i style="background:#6a8cff"></i>Neptune-like</span><span><i style="background:#e0b080"></i>Gas giant</span></div><div id="el"></div></section>
-<div id="fade"></div><div id="attr"></div><button id="sv" class="p" hidden>◉ Street view</button><div id="svp" class="p" hidden><div id="svh"><b id="svt"></b><a id="svo" target="_blank" rel="noopener">Open in Mapillary ↗</a><button id="svx" aria-label="Close">✕</button></div><div id="svv"></div></div><button id="detb" title="Show or hide all panels (H or F)">◧ Hide details</button>
+<div id="fade"></div><div id="attr"></div><button id="sv" class="p" hidden>◉ Street view</button><div id="svp" class="p" hidden><div id="svh"><b id="svt"></b><button id="svb" disabled title="Step back (Down arrow)">▼ Back</button><button id="svf" disabled title="Step forward (Up arrow)">▲ Forward</button><a id="svo" target="_blank" rel="noopener">Open in Mapillary ↗</a><button id="svx" aria-label="Close">✕</button></div><div id="svv"></div></div><div id="ver">build v9 · 2 Dec 2026</div><button id="detb" title="Show or hide all panels (H or F)">◧ Hide details</button>
 <script src="exodata.js" onerror="void 0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -464,8 +460,8 @@ $('ch').onchange=e=>{if(hostPts)hostPts.visible=e.target.checked};
 const gq=$('gq'),gr=$('gr');
 function gsearch(){const q=gq.value.trim().toLowerCase();if(q.length<2){gr.hidden=true;return}const A=[];
  for(const it of items){if(it.kind==='deep'||it.kind==='planetsky'||!it.name)continue;if((it.name+' '+(it.type||'')).toLowerCase().includes(q)){A.push(['i',it,it.name,it.type]);if(A.length>7)break}}
- const pm=placeSearch(q);for(let i=pm.length-1;i>=0;i--)A.unshift(['p',pm[i],pm[i][0],pm[i][5]+' \u00b7 '+BCFG[pm[i][3]||'earth'].label]);if(GEO.q===q)for(const g of GEO.res)A.push(['g',g,g[0],g[5]+(g[7]?' \u00b7 '+g[7]:'')+' \u00b7 OpenStreetMap']);if(q.length>=3&&GEO.q!==q){if(pm.length===0)geoAsk(q);else A.push(['m',q,'Search the whole map for \u201c'+q+'\u201d','OpenStreetMap'])}let n=0;for(let i=0;i<EXOD.length&&n<8;i++){const e=EXOD[i];if((e[0]+' '+e[1]).toLowerCase().includes(q)){A.push(['e',i,e[0],'Exoplanet']);n++}}
- gr.innerHTML=(A.map((a,k)=>'<button data-k="'+k+'">'+a[2]+' <span style="color:var(--mut);font-size:12px">'+(a[3]||'')+'</span></button>').join('')+(A.some(a=>a[0]==='g')?'<div style="padding:6px 10px;font-size:11px;color:var(--mut)">Place search \u00a9 OpenStreetMap contributors</div>':''))||'<div style="padding:8px;color:var(--mut)">'+(q.length>=3&&GEO.q!==q?'Searching the map\u2026':'No match')+'</div>';gr._A=A;gr.hidden=false}
+ const pm=placeSearch(q);for(let i=pm.length-1;i>=0;i--)A.unshift(['p',pm[i],pm[i][0],pm[i][5]+' \u00b7 '+BCFG[pm[i][3]||'earth'].label]);if(GEO.q===q)for(const g of GEO.res)A.push(['g',g,g[0],g[5]+(g[7]?' \u00b7 '+g[7]:'')+' \u00b7 OpenStreetMap']);if(q.length>=3&&GEO.q!==q)geoAsk(q);let n=0;for(let i=0;i<EXOD.length&&n<8;i++){const e=EXOD[i];if((e[0]+' '+e[1]).toLowerCase().includes(q)){A.push(['e',i,e[0],'Exoplanet']);n++}}
+ gr.innerHTML=(A.map((a,k)=>'<button data-k="'+k+'">'+a[2]+' <span style="color:var(--mut);font-size:12px">'+(a[3]||'')+'</span></button>').join('')+(A.some(a=>a[0]==='g')?'<div style="padding:6px 10px;font-size:11px;color:var(--mut)">Place search \u00a9 OpenStreetMap contributors (Photon, Nominatim)</div>':'')+(q.length>=3&&GEO.q!==q?'<div style="padding:6px 10px;font-size:12px;color:var(--mut)">Searching the whole map\u2026</div>':'')+(q.length>=3&&GEO.q===q&&GEO.err?'<div style="padding:6px 10px;font-size:12px;color:#ffb070">'+GEO.err+'</div>':''))||'<div style="padding:8px;color:var(--mut)">No match</div>';gr._A=A;gr.hidden=false}
 gq.oninput=gsearch;gq.onkeydown=e=>{if(e.key==='Enter'){const b=gr.querySelector('button');if(b)b.click()}if(e.key==='Escape')gr.hidden=true};
 gr.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=gr._A[+b.dataset.k];if(a[0]==='m'){geoAsk(a[1],true);gr.innerHTML='<div style="padding:8px;color:var(--mut)">Searching the map\u2026</div>';return}gr.hidden=true;gq.value='';if(sky)exitSky();setTimeout(()=>{if(a[0]==='i')visit(a[1]);else if(a[0]==='p'||a[0]==='g')goPlace(a[1]);else select(exoItem(EXOD[a[1]]))},sky?600:0)};
 const TOUR=[['earth','Home. Earth, the only known world with life, 150 million km from the Sun.'],['moon','Our Moon, 384,400 km away. Its light reaches you in 1.3 seconds.'],['sun','The Sun holds 99.8% of the Solar System’s mass. Its light needs 8 minutes to reach Earth.'],['jupiter','Jupiter has more than twice the mass of all other planets together.'],['saturn','Saturn’s rings are mostly water ice.'],['pluto','Pluto, a dwarf planet in the Kuiper Belt, takes 248 years to orbit the Sun.'],['halley','Halley’s Comet returns every 75–76 years. Next visit: 2061.'],['bh_cyg','Cygnus X-1: a black hole of about 21 Suns, 7,200 light-years away.'],['crab','The Crab Pulsar: a neutron star spinning 30 times a second, left by a supernova seen in 1054.'],['bh_sgra','Sagittarius A*: the supermassive black hole at the heart of the Milky Way, about 4.3 million Suns.'],['milky','The Milky Way: 100–400 billion stars. The green ring marks where the Sun is.'],['andromeda','Andromeda, 2.5 million light-years away, is heading toward us.'],['bh_m87','M87*: the first black hole ever imaged, 6.5 billion Suns, with a jet thousands of light-years long.'],['quasar','3C 273, a quasar 2.4 billion light-years away. Its light left before animals existed on Earth.'],['gw','Two black holes merging, 1.3 billion light-years away. LIGO felt the ripples in 2015.']];
@@ -582,13 +578,21 @@ function placeSearch(q){const T=_wd(q);if(!T.length)return[];const ql=q.toLowerC
   for(const t of T){if(hay.indexOf(t)>=0)sc+=W.some(w=>w.startsWith(t))?0:1;else if(t.length>=4&&W.some(w=>_ed1(w,t)))sc+=2;else{ok=false;break}}
   if(ok)out.push([sc+(p[0].toLowerCase().startsWith(ql)?-2:0),p])}
  out.sort((a,b)=>a[0]-b[0]);return out.slice(0,8).map(x=>x[1])}
-const GEO={q:'',res:[],timer:0};
+const GEO={q:'',res:[],err:'',timer:0};
+const _gT={house:.0006,building:.0006,street:.001,locality:.004,suburb:.004,neighbourhood:.003,quarter:.004,village:.005,town:.008,city:.012,county:.08,state:.12,country:.35};
+const _gJ=async u=>{const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
 function geoAsk(q,now){clearTimeout(GEO.timer);GEO.timer=setTimeout(async()=>{if(gq.value.trim().toLowerCase()!==q||GEO.q===q)return;
- try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=en&q='+encodeURIComponent(q));if(!r.ok)throw 0;const j=await r.json();
-  GEO.q=q;GEO.res=j.map(i=>{const bb=(i.boundingbox||[]).map(Number),la=+i.lat,lo=+i.lon;let alt=.01;
-   if(bb.length===4&&bb.every(isFinite)){let dn=Math.abs(bb[3]-bb[2]);if(dn>180)dn=360-dn;const span=Math.max(Math.abs(bb[1]-bb[0]),dn*Math.cos(la*D2R))*D2R;alt=clamp(span/1.77*1.4,.0006,1.2)}
-   const parts=String(i.display_name||'').split(',').map(s=>s.trim());return[parts[0]||'Place',la,lo,'earth',alt,String(i.addresstype||i.type||'place').replace(/_/g,' '),'',parts.slice(1,3).join(', ')]});
-  if(gq.value.trim().toLowerCase()===q)gsearch()}catch(e){GEO.q=q;GEO.res=[];if(gq.value.trim().toLowerCase()===q)gsearch()}},now?0:550)}
+ const E=encodeURIComponent(q);let bias='';if(CB&&CB.id==='earth'&&bodyAlt<1.4){const v=CB.mesh.worldToLocal(_cd.copy(camera.position)).normalize();bias='&lat='+(Math.asin(clamp(v.y,-1,1))*57.29578).toFixed(3)+'&lon='+(Math.atan2(-v.z,v.x)*57.29578).toFixed(3)}
+ const [A,Bn]=await Promise.allSettled([_gJ('https://photon.komoot.io/api/?lang=en&limit=8&q='+E+bias),_gJ('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=en&q='+E)]);
+ const out=[],seen=new Set(),add=e=>{const k=e[0].toLowerCase()+'|'+e[1].toFixed(1)+'|'+e[2].toFixed(1);if(seen.has(k)||!isFinite(e[1])||!isFinite(e[2]))return;seen.add(k);out.push(e)};
+ const altOf=(x0,y0,x1,y1,la,kind)=>{if([x0,y0,x1,y1].every(isFinite)){let dn=Math.abs(x1-x0);if(dn>180)dn=360-dn;const span=Math.max(Math.abs(y1-y0),dn*Math.cos(la*D2R))*D2R;if(span>0)return clamp(span/1.77*1.4,.0006,1.2)}return _gT[kind]||.01};
+ if(A.status==='fulfilled')for(const f of(A.value.features||[])){const p=f.properties||{},c=f.geometry&&f.geometry.coordinates;if(!c)continue;const la=c[1],lo=c[0],x=p.extent||[],kind=String(p.osm_value||p.type||'place').replace(/_/g,' ');
+  const reg=[p.district||p.city||p.county,p.state,p.country].filter((v,i,a)=>v&&v!==p.name&&a.indexOf(v)===i).slice(0,2).join(', ');
+  add([p.name||p.street||'Place',la,lo,'earth',altOf(+x[0],+x[3],+x[2],+x[1],la,p.osm_value||p.type),kind,'',reg])}
+ if(Bn.status==='fulfilled')for(const i of(Bn.value||[])){const bb=(i.boundingbox||[]).map(Number),la=+i.lat,lo=+i.lon,parts=String(i.display_name||'').split(',').map(s=>s.trim()),kind=String(i.addresstype||i.type||'place').replace(/_/g,' ');
+  add([parts[0]||'Place',la,lo,'earth',altOf(bb[2],bb[0],bb[3],bb[1],la,i.addresstype||i.type),kind,'',parts.slice(1,3).join(', ')])}
+ GEO.q=q;GEO.res=out.slice(0,10);GEO.err=(A.status==='rejected'&&Bn.status==='rejected')?'The place search could not be reached (internet, or it is blocked). The built-in places above still work.':'';
+ if(gq.value.trim().toLowerCase()===q)gsearch()},now?0:450)}
 let _farHid=false,_farSave=[];
 function farHide(on){if(on===_farHid)return;_farHid=on;if(on){_farSave=EX.map(e=>e[3].visible);EX.forEach(e=>{e[3].visible=false});gal.visible=false}else{EX.forEach((e,i)=>{e[3].visible=_farSave[i]!==false});gal.visible=$('cg').checked}}
 function goPlace(p){const B=BODIES[p[3]||'earth'],it=byId[B.c.item];
@@ -633,21 +637,34 @@ function svPano(url,fallback){const v=$('svv');v.innerHTML='';const w=v.clientWi
  c.onwheel=e=>{e.preventDefault();cm.fov=clamp(cm.fov+e.deltaY*.04,30,100);cm.updateProjectionMatrix()};
  (function loop(){if(!on)return;cm.rotation.set(pit,yaw,0,'YXZ');rn.render(sc,cm);requestAnimationFrame(loop)})();
  SV.stop=()=>{on=false;rn.dispose();tx.dispose()}}
-async function svShow(la,lo){const p=$('svp');p.hidden=false;$('svt').textContent='Street view near '+la.toFixed(5)+'\u00b0, '+lo.toFixed(5)+'\u00b0';$('svo').href=svLink(la,lo);
+const svD=(a,b)=>{const k=111320,x=(b.lo-a.lo)*k*Math.cos((a.la+b.la)*.5*D2R),y=(b.la-a.la)*k;return Math.hypot(x,y)};
+const svB=(a,b)=>{const k=111320,x=(b.lo-a.lo)*k*Math.cos((a.la+b.la)*.5*D2R),y=(b.la-a.la)*k;return(Math.atan2(x,y)*57.29578+360)%360};
+async function svLoad(la,lo){const dLa=90/111320,dLo=90/(111320*Math.cos(la*D2R)),bb=[lo-dLo,la-dLa,lo+dLo,la+dLa].map(x=>x.toFixed(6)).join(',');
+ const r=await fetch('https://graph.mapillary.com/images?access_token='+encodeURIComponent(SV.tok)+'&fields=id,computed_geometry,is_pano,thumb_2048_url,compass_angle,computed_compass_angle,captured_at,sequence&bbox='+bb+'&limit=300');
+ if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}
+ const j=await r.json();return(j.data||[]).filter(i=>i.computed_geometry&&i.thumb_2048_url).map(i=>{const c=i.computed_geometry.coordinates,ang=i.computed_compass_angle!=null?i.computed_compass_angle:i.compass_angle;return{id:i.id,lo:c[0],la:c[1],pano:!!i.is_pano,url:i.thumb_2048_url,ang:ang==null?null:+ang,t:i.captured_at,seq:i.sequence}})}
+function svNext(dir){const c=SV.cur;if(!c)return null;let best=null,bs=1e9;
+ for(const o of SV.pool){if(o.id===c.id)continue;const d=svD(c,o);if(d<2.5||d>60)continue;let sc;
+  if(c.ang!=null&&isFinite(c.ang)){const h=c.ang+(dir<0?180:0),da=Math.abs(((svB(c,o)-h+540)%360)-180);if(da>50)continue;sc=d*(1+da/60)+(o.seq===c.seq?0:12)}
+  else{if(o.seq!==c.seq||o.t==null||c.t==null||(dir>0?o.t<=c.t:o.t>=c.t))continue;sc=d}
+  if(sc<bs){bs=sc;best=o}}
+ return best}
+function svTitle(){const c=SV.cur;if(!c)return;$('svt').textContent='Street view \u00b7 '+c.la.toFixed(5)+'\u00b0, '+c.lo.toFixed(5)+'\u00b0'+(c.t?' \u00b7 '+new Date(c.t).toISOString().slice(0,7):'')+(c.pano?' \u00b7 360\u00b0 (drag to look)':'')}
+function svNavUpdate(){$('svf').disabled=!svNext(1);$('svb').disabled=!svNext(-1)}
+function svShowImg(img){SV.cur=img;const flat=()=>{if(SV.stop){SV.stop();SV.stop=null}$('svv').innerHTML='<div class="svf"><img alt="Street photo" src="'+img.url+'"></div>'};
+ $('svo').href=svLink(img.la,img.lo);svTitle();if(img.pano)svPano(img.url,flat);else flat();svNavUpdate()}
+async function svStep(dir){const n=svNext(dir);if(!n){$('svt').textContent='No more photos that way';setTimeout(svTitle,1400);return}
+ svShowImg(n);if(SV.poolC&&svD(SV.poolC,n)>35){try{const p=await svLoad(n.la,n.lo);SV.pool=p;SV.poolC={la:n.la,lo:n.lo};svNavUpdate()}catch(e){}}}
+async function svShow(la,lo){const p=$('svp');p.hidden=false;SV.cur=null;$('svt').textContent='Street view near '+la.toFixed(5)+'\u00b0, '+lo.toFixed(5)+'\u00b0';$('svo').href=svLink(la,lo);$('svf').disabled=$('svb').disabled=true;
  if(!SV.tok){svMsg('Street photos come from <b>Mapillary</b> (free, crowd-sourced).<br>Add a free access token to see them inside this page, or open Mapillary in a new tab.<br><button id="svk">Add my token</button>');$('svk').onclick=()=>{if(svAsk())svShow(la,lo)};return}
  svMsg('Looking for street photos\u2026');
- try{const d=.0006,bb=[lo-d,la-d,lo+d,la+d].map(x=>x.toFixed(6)).join(','),
-   r=await fetch('https://graph.mapillary.com/images?access_token='+encodeURIComponent(SV.tok)+'&fields=id,computed_geometry,is_pano,thumb_2048_url&bbox='+bb+'&limit=60');
-  if(r.status===401||r.status===403||r.status===400){svMsg('Mapillary did not accept the token ('+r.status+').<br><button id="svk">Enter a different token</button>');$('svk').onclick=()=>{if(svAsk())svShow(la,lo)};return}
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  const j=await r.json(),A=(j.data||[]).filter(i=>i.computed_geometry&&i.thumb_2048_url);
-  if(!A.length){svMsg('No Mapillary photos within about 70 m of that spot.<br>Try clicking directly on a road, or open Mapillary to look around.');return}
-  const dist=i=>{const c=i.computed_geometry.coordinates;return Math.hypot((c[0]-lo)*Math.cos(la*D2R),c[1]-la)};A.sort((a,b)=>dist(a)-dist(b));
-  const best=A.find(i=>i.is_pano)&&dist(A.find(i=>i.is_pano))<dist(A[0])*3?A.find(i=>i.is_pano):A[0];
-  const flat=()=>{if(SV.stop){SV.stop();SV.stop=null}$('svv').innerHTML='<div class="svf"><img alt="Street photo" src="'+best.thumb_2048_url+'"></div>'};
-  if(best.is_pano)svPano(best.thumb_2048_url,flat);else flat()}
- catch(e){svMsg('Could not load Mapillary ('+String(e.message||e).replace(/</g,'&lt;')+').<br>Check your internet connection or token, or open Mapillary in a new tab.')}}
-$('sv').onclick=()=>svPick(!SV.pick);$('svx').onclick=svClose;
+ try{const pool=await svLoad(la,lo);
+  if(!pool.length){svMsg('No Mapillary photos within about 90 m of that spot.<br>Try clicking directly on a road, or open Mapillary to look around.');return}
+  const me={la,lo},dist=i=>svD(me,i);pool.sort((a,b)=>dist(a)-dist(b));SV.pool=pool;SV.poolC={la,lo};
+  const pn=pool.find(i=>i.pano),best=pn&&dist(pn)<Math.max(dist(pool[0])*3,12)?pn:pool[0];svShowImg(best)}
+ catch(e){if(e.status===401||e.status===403||e.status===400){svMsg('Mapillary did not accept the token ('+e.status+').<br><button id="svk">Enter a different token</button>');$('svk').onclick=()=>{if(svAsk())svShow(la,lo)};return}
+  svMsg('Could not load Mapillary ('+String(e.message||e).replace(/</g,'&lt;')+').<br>Check your internet connection or token, or open Mapillary in a new tab.')}}
+$('sv').onclick=()=>svPick(!SV.pick);$('svx').onclick=svClose;$('svf').onclick=()=>svStep(1);$('svb').onclick=()=>svStep(-1);
 addEventListener('pointerup',e=>{if(!SV.pick||e.target!==cv||!SV.d||Math.hypot(e.clientX-SV.d.x,e.clientY-SV.d.y)>=6)return;const B=CB;if(!B||B.id!=='earth'||sky)return;
  camera.updateMatrixWorld();const p=pickBody(B,e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));if(!p)return;svPick(false);svShow(Math.asin(clamp(p.y,-1,1))*57.29578,Math.atan2(-p.z,p.x)*57.29578)});
 
@@ -659,6 +676,7 @@ function toggleUI(force){const on=force!==undefined?force:!document.body.classLi
 $('detb').onclick=()=>{toggleUI();$('detb').blur()};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const t=e.target;
  if(t&&(t.tagName==='SELECT'||t.tagName==='TEXTAREA'||t.isContentEditable||(t.tagName==='INPUT'&&!/^(checkbox|range|button)$/.test(t.type))))return;
+ if(!$('svp').hidden){if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();svStep(e.key==='ArrowUp'?1:-1);return}if(e.key==='Escape'){svClose();return}}
  const k=e.key.toLowerCase();
  if(k==='h'||k==='f'){e.preventDefault();toggleUI()}
  else if(k==='+'||k==='='||k==='-'||k==='_'){e.preventDefault();cv.dispatchEvent(new WheelEvent('wheel',{deltaY:(k==='+'||k==='=')?-120:120,clientX:innerWidth/2,clientY:innerHeight/2,cancelable:true,bubbles:true}))}});
